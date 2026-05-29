@@ -1,65 +1,78 @@
 # Dependencies
 
-This page explains the required and optional dependencies for **LederProtections**.
+This page explains the dependencies used by LederProtections.
 
 ---
 
 ## Required Dependencies
 
-LederProtections requires the following plugins:
+| Plugin / Software | Required | Purpose |
+|---|---:|---|
+| Java 21 | Yes | Required by Minecraft 1.21.x |
+| Spigot/Paper/Purpur/Pufferfish 1.21.x | Yes | Supported server platform |
+| WorldEdit | Yes | Required by WorldGuard |
+| WorldGuard | Yes | Region backend |
+
+---
+
+## Optional Dependencies
 
 | Plugin | Required | Purpose |
 |---|---:|---|
-| WorldEdit | Yes | Required by WorldGuard |
-| WorldGuard | Yes | Region backend |
-| Paper | Yes | Server platform |
+| Vault | No | Economy support |
+| Economy plugin | No | Required only if using Vault economy features |
+| PlaceholderAPI | No | Placeholder support |
 
 ---
 
-## Java Requirement
+## Server Software Requirement
 
-LederProtections requires:
-
-```text
-Java 21
-```
-
-This is required because modern Paper 1.21.x servers run on Java 21.
-
----
-
-## Paper Requirement
-
-Recommended server software:
+Supported server software:
 
 ```text
+Spigot 1.21.x
 Paper 1.21.x
+Purpur 1.21.x
+Pufferfish 1.21.x
 ```
 
-Tested directly on:
+Recommended:
 
 ```text
-Paper 1.21.8
+Paper
 ```
 
-Older Minecraft versions before 1.21 are not officially supported in this beta.
+Not supported yet:
 
----
+```text
+Folia
+```
 
-## WorldGuard
+Not supported:
 
-LederProtections uses **WorldGuard** as the region backend.
+```text
+Fabric
+Forge
+NeoForge
+Sponge
+```
 
-WorldGuard is used to:
+Not officially supported:
 
-- Create protection regions
-- Store region bounds
-- Assign region owners
-- Assign region members
-- Synchronize protection data with region data
+```text
+Mohist
+Magma
+Arclight
+CraftBukkit
+```
 
-However, LederProtections does not rely only on WorldGuard flags for gameplay protection.  
-It includes its own rule engine for more precise control.
+Not applicable:
+
+```text
+Velocity
+BungeeCord
+Waterfall
+```
 
 ---
 
@@ -71,100 +84,60 @@ Install WorldEdit before installing WorldGuard and LederProtections.
 
 ---
 
-## Optional Dependencies
+## WorldGuard
 
-The following plugins are optional:
+WorldGuard is required.
 
-| Plugin | Required | Purpose |
-|---|---:|---|
-| Vault | No | Economy integration |
-| PlaceholderAPI | No | Placeholders |
-| LuckPerms | No | Permission management |
-| CoreProtect | No | Future logging compatibility |
-| Dynmap | No | Future map integration |
-| BlueMap | No | Future map integration |
-| ItemsAdder | No | Future custom GUI/items support |
-| Oraxen | No | Future custom GUI/items support |
-| MythicMobs | No | Future RPG/server compatibility |
-| Citizens | No | Future NPC compatibility |
+LederProtections uses WorldGuard as the region backend for protection areas.
+
+WorldGuard is used to create and manage the protected region boundaries.
 
 ---
 
 ## Vault
 
-Vault is used for economy features.
+Vault is optional.
 
-With Vault enabled, LederProtections can:
+Vault is required only if you want to use economy features such as:
 
-- Charge players for protection stones
-- Charge players for upgrades
-- Charge teleport fees if configured
-- Format money values
-- Validate balances safely
-- Refund players if a critical operation fails
+- Protection shop prices
+- Protection upgrades
+- Teleport costs
 
-If Vault is not installed, economy features that require money will be unavailable.
+If Vault is not installed, economy-related features may be disabled depending on the configuration.
+
+---
+
+## Economy Plugin
+
+Vault requires an economy plugin to actually provide money balances.
+
+Examples of economy plugins include:
+
+- EssentialsX Economy
+- CMI Economy
+- Other Vault-compatible economy plugins
+
+Vault alone is not an economy plugin. It is an API bridge.
 
 ---
 
 ## PlaceholderAPI
 
-PlaceholderAPI allows other plugins to use LederProtections placeholders.
+PlaceholderAPI is optional.
 
-Examples:
+If PlaceholderAPI is installed, LederProtections registers its internal expansion.
 
-```text
-%lederprotections_version%
-%lederprotections_player_protections_total%
-%lederprotections_current_id%
-%lederprotections_current_owner%
-%lederprotections_current_role%
-```
-
-PlaceholderAPI is optional.  
-If it is not installed, LederProtections will still work normally.
+This allows other plugins to use LederProtections placeholders.
 
 ---
 
-## LuckPerms
+## Recommended Plugin Loadout
 
-LuckPerms is not required, but it is strongly recommended for managing permissions.
-
-Example permissions:
+Recommended setup:
 
 ```text
-lederprotections.use
-lederprotections.shop
-lederprotections.border
-lederprotections.upgrade
-lederprotections.admin
-lederprotections.stone.4
-lederprotections.stone.8
-lederprotections.stone.16
-lederprotections.stone.32
-lederprotections.stone.64
-```
-
----
-
-## Optional Hook Detection
-
-LederProtections can detect optional plugins using:
-
-```text
-/lep hooks
-```
-
-This command shows which optional hooks are available.
-
----
-
-## Example Recommended Setup
-
-For a survival server, a recommended setup is:
-
-```text
-Paper 1.21.8
+Paper 1.21.x
 WorldEdit
 WorldGuard
 Vault
@@ -173,3 +146,35 @@ PlaceholderAPI
 LuckPerms
 LederProtections
 ```
+
+Minimum setup:
+
+```text
+Spigot/Paper/Purpur/Pufferfish 1.21.x
+WorldEdit
+WorldGuard
+LederProtections
+```
+
+---
+
+## Dependency Status
+
+You can check dependency status with:
+
+```text
+/lep info
+```
+
+This command shows:
+
+- Server platform
+- Minecraft version
+- Plugin version
+- WorldGuard status
+- WorldEdit status
+- Vault status
+- PlaceholderAPI status
+- Economy status
+- Loaded protections
+- Compatibility information

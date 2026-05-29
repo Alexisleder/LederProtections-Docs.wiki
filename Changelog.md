@@ -1,84 +1,44 @@
 # Changelog
 
-All notable changes to LederProtections will be documented here.
+This page contains the public changelog for LederProtections.
 
 ---
 
-## v1.0.0-beta.1
+## v1.0.0-beta.2
 
-Initial public beta version.
+Compatibility and stability update for Minecraft 1.21.x.
 
 ### Added
 
-- Protection stone system
-- Configurable protection types
-- Default stones: x4, x8, x16, x32, x64
-- WorldGuard region backend
-- WorldEdit/WorldGuard integration
-- Vault economy support
-- Centralized economy validation
-- Safe payments
-- Refund handling for critical failures
-- GUI protection list
-- GUI protection management
-- Member management
-- Co-owner management
-- Blocked player management
-- Rule management GUI
-- Protection shop GUI
-- Upgrade confirmation GUI
-- Visual border system
-- `/p border`
-- Protection upgrades
-- Upgrade overlap validation
-- Physical stone replacement on upgrade
-- Custom role-based rule engine
-- Roles: owner, co-owner, member, visitor, blocked, admin
-- Configurable co-owner permissions
-- Protection limits
-- Global protection limits
-- Per-type protection limits
-- Permission-based limit overrides
-- Safe protection storage
-- Temporary file saving
-- Automatic backups
-- Optional backup restore
-- Audit log system
-- Audit logs per server start
-- Audit log retention
-- Safe audit shutdown flush
-- Audit logs for admin commands
-- Audit logs for member/co-owner/blocked changes
-- Audit logs for creation, deletion, upgrades, purchases and teleports
-- Diagnostic command `/lep check`
-- Repair command `/lep repair index`
-- Repair command `/lep repair worldguard-members`
-- Repair command `/lep repair missing-region`
-- Repair command `/lep repair orphan-regions`
-- Repair command `/lep repair missing-stones`
-- Anti-exploit protection for pistons
-- Anti-exploit protection for fluids
-- Anti-exploit protection for explosions
-- Anti-exploit protection for dispensers
-- Anti-exploit protection for hoppers
-- Anti-exploit protection for redstone interactions
-- Anti-exploit protection for ender pearls
-- Anti-exploit protection for chorus fruit
-- Anti-exploit protection for entities
-- Anti-exploit protection for GUI manipulation
-- PlaceholderAPI internal expansion
-- Placeholders using `%lederprotections_*%`
-- Optional hook detection
-- `/lep hooks`
-- Hidden unauthorized tab completions
-- Spanish and English language files
-- Bilingual config comments
-- Release resources polish
+- Tested support for Spigot 1.21.x.
+- Confirmed compatibility with Paper 1.21.x.
+- Confirmed compatibility with Purpur 1.21.x.
+- Confirmed compatibility with Pufferfish 1.21.x.
+- Added `/lep info`, `/lep status` and `/lep version` diagnostic commands.
+- Added runtime platform detection.
+- Added improved compatibility documentation.
+
+### Changed
+
+- Migrated the visual layer to Bukkit/Spigot-compatible APIs.
+- Removed the mandatory Adventure/Paper runtime requirement for messages, GUIs and items.
+- Updated compatibility target from Paper-only to Spigot/Paper/Purpur/Pufferfish 1.21.x.
+- Paper is now recommended instead of required.
+- Updated release documentation for public beta usage.
+
+### Fixed
+
+- Fixed startup failure on Spigot caused by missing `net.kyori.adventure.text.Component`.
+- Improved GUI protection against shift-click, drag, hotbar swap, double click and ghost items.
+- Improved inventory synchronization when closing GUIs quickly on Spigot.
+- Improved overall stability for menus, shop, members, rules and confirmation screens.
 
 ### Supported
 
-- Paper 1.21.x target
-- Tested on Paper 1.21.8
+- Spigot 1.21.x
+- Paper 1.21.x
+- Purpur 1.21.x
+- Pufferfish 1.21.x
 - Java 21
 - WorldGuard
 - WorldEdit
@@ -87,6 +47,60 @@ Initial public beta version.
 
 ### Notes
 
-This is a beta release.
+- Paper is recommended for production servers.
+- Folia is not supported yet.
+- Older Minecraft versions before 1.21 are not officially supported in this beta.
+- This is still a beta release. Testing on a staging server is recommended before production usage.
 
-Older Minecraft versions before 1.21 are not officially supported in this beta.
+---
+
+## v1.0.0-beta.1
+
+Initial public beta release.
+
+### Added
+
+- Protection stones.
+- Configurable protection sizes.
+- WorldGuard region integration.
+- WorldEdit dependency support.
+- Protection creation by placing stones.
+- Protection removal when breaking stones.
+- Configurable return of protection stones.
+- Configurable protection shop.
+- Vault economy support.
+- Teleport system.
+- Teleport warmup.
+- Teleport movement cancellation.
+- Protection border preview.
+- GUI-based protection management.
+- Protection list GUI.
+- Protection management GUI.
+- Members GUI.
+- Co-owner support.
+- Visitor rules.
+- Blocked player support.
+- Role-based protection rules.
+- Protection upgrades.
+- PlaceholderAPI support.
+- English language file.
+- Spanish language file.
+- Configuration validation.
+- Anti-exploit protections.
+- Protection diagnostics.
+- Repair commands.
+- Debug logging options.
+
+### Supported
+
+- Java 21
+- Minecraft 1.21.x
+- WorldGuard
+- WorldEdit
+- Vault
+- PlaceholderAPI
+
+### Notes
+
+- This was the first public beta.
+- Paper was the original recommended target.

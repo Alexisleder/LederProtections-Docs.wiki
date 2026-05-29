@@ -7,24 +7,24 @@ This page explains compatibility targets for LederProtections.
 ## Current Version
 
 ```text
-LederProtections v1.0.0-beta.1
-```
+LederProtections v1.0.0-beta.2
 
 ---
 
 ## Minecraft Compatibility
 
-Target compatibility:
+Oficial compatibility:
 
 ```text
-Paper 1.21.x
-```
+Minecraft 1.21.x```
 
 Tested directly on:
 
 ```text
-Paper 1.21.8
-```
+Spigot 1.21.x
+Paper 1.21.x
+Purpur 1.21.x
+Pufferfish 1.21.x```
 
 Older versions before 1.21 are not officially supported in this beta.
 
@@ -133,12 +133,12 @@ This shows detected optional plugins.
 
 ---
 
+```markdown
 ## Recommended Compatibility Statement
 
-For beta releases, use this statement:
-
 ```text
-Official target: Paper 1.21.x
-Tested on: Paper 1.21.8
-Older versions are not officially supported in this beta.
-```
+Official target: Minecraft 1.21.x
+Tested on: Spigot, Paper, Purpur and Pufferfish 1.21.x
+Recommended: Paper
+Folia: Not supported yet
+Java: 21

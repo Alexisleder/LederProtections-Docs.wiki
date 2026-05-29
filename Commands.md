@@ -1,14 +1,30 @@
 # Commands
 
-This page lists the main commands available in **LederProtections**.
+This page lists the available LederProtections commands.
 
-Main aliases:
+---
+
+## Main Aliases
+
+LederProtections can be accessed using:
 
 ```text
 /lep
-/p
-/protections
 /protecciones
+/protections
+/p
+```
+
+The main short command for players is:
+
+```text
+/p
+```
+
+The main admin command is:
+
+```text
+/lep
 ```
 
 ---
@@ -17,23 +33,47 @@ Main aliases:
 
 | Command | Description |
 |---|---|
-| `/p` | Open the protection list GUI |
-| `/p border` | Toggle the visual border of the current protection |
-| `/lep shop` | Open the protection stone shop |
-| `/lep tienda` | Open the protection stone shop |
-| `/lep rename [id] <name>` | Rename a protection |
-| `/lep transfer [id] <player>` | Transfer ownership of a protection |
-| `/lep member add [id] <player>` | Add a member |
-| `/lep member remove [id] <player>` | Remove a member |
-| `/lep member list [id]` | List members |
-| `/lep coowner add [id] <player>` | Add a co-owner |
-| `/lep coowner remove [id] <player>` | Remove a co-owner |
-| `/lep coowner list [id]` | List co-owners |
-| `/lep coowner flags [id] <on/off>` | Allow or deny co-owners from editing flags |
-| `/lep coowner members [id] <on/off>` | Allow or deny co-owners from managing members |
-| `/lep block add [id] <player>` | Block a player from a protection |
-| `/lep block remove [id] <player>` | Unblock a player |
-| `/lep block list [id]` | List blocked players |
+| `/p` | Open the main protection menu |
+| `/p shop` | Open the protection shop |
+| `/p border` | Show the border of the current protection |
+| `/protections` | Open the main protection menu |
+| `/protecciones` | Open the main protection menu |
+
+---
+
+## Protection Menu
+
+```text
+/p
+```
+
+Opens the main protection menu.
+
+From this menu, players can access their protections, teleport options and management features.
+
+---
+
+## Protection Shop
+
+```text
+/p shop
+```
+
+Opens the protection shop.
+
+Players can buy protection stones if the shop is enabled and the economy requirements are met.
+
+---
+
+## Protection Border
+
+```text
+/p border
+```
+
+Shows the border of the protection where the player is currently standing.
+
+The border is shown only to the player who executed the command.
 
 ---
 
@@ -41,196 +81,46 @@ Main aliases:
 
 | Command | Description |
 |---|---|
-| `/lep give <player> <type> <amount>` | Give protection stones |
-| `/lep check` | Run diagnostics |
-| `/lep hooks` | Show optional plugin hooks |
-| `/lep sync` | Reload protections from storage and rebuild index |
-| `/lep repair index` | Rebuild the internal protection index |
-| `/lep repair worldguard-members` | Sync WorldGuard owners and members |
-| `/lep repair missing-region` | Recreate missing WorldGuard regions |
-| `/lep repair orphan-regions check` | Check orphan WorldGuard regions |
-| `/lep repair orphan-regions confirm` | Remove orphan WorldGuard regions |
-| `/lep repair missing-stones check` | Check missing physical protection stones |
-| `/lep repair missing-stones confirm` | Restore missing physical stones when safe |
-| `/lep reload` | Reload configuration |
-| `/lep debug fake <type> [id] <amount>` | Add fake test members/co-owners/blocked players |
-| `/lep debug clear-fakes [id]` | Remove fake test players |
-
----
-
-## Opening the Protection GUI
-
-The simplest command is:
-
-```text
-/p
-```
-
-This opens the player's protection list.
-
-From this menu, players can:
-
-- View their protections
-- Teleport to protections
-- Manage protections
-- Open the shop
-- Access management menus
-
----
-
-## Showing Borders
-
-To show or hide the current protection border:
-
-```text
-/p border
-```
-
-The border is visible only to the player who executed the command.
-
----
-
-## Giving Stones
-
-Admins can give protection stones using:
-
-```text
-/lep give <player> <type> <amount>
-```
-
-Example:
-
-```text
-/lep give Steve 4 1
-```
-
-This gives Steve one x4 protection stone.
-
----
-
-## Renaming a Protection
-
-While standing inside a protection:
-
-```text
-/lep rename My Base
-```
-
-Or by ID:
-
-```text
-/lep rename lq_steve_x4_1 My Base
-```
-
----
-
-## Transferring a Protection
-
-While standing inside a protection:
-
-```text
-/lep transfer Alex
-```
-
-Or by ID:
-
-```text
-/lep transfer lq_steve_x4_1 Alex
-```
-
-Only the owner or an admin can transfer a protection.
-
----
-
-## Managing Members
-
-Add a member:
-
-```text
-/lep member add Steve
-```
-
-Remove a member:
-
-```text
-/lep member remove Steve
-```
-
-List members:
-
-```text
-/lep member list
-```
-
----
-
-## Managing Co-Owners
-
-Add a co-owner:
-
-```text
-/lep coowner add Steve
-```
-
-Remove a co-owner:
-
-```text
-/lep coowner remove Steve
-```
-
-List co-owners:
-
-```text
-/lep coowner list
-```
-
-Allow co-owners to edit rules:
-
-```text
-/lep coowner flags on
-```
-
-Allow co-owners to manage members:
-
-```text
-/lep coowner members on
-```
-
----
-
-## Blocking Players
-
-Block a player:
-
-```text
-/lep block add Steve
-```
-
-Unblock a player:
-
-```text
-/lep block remove Steve
-```
-
-List blocked players:
-
-```text
-/lep block list
-```
-
-Blocked players have priority over members and co-owners for security.
+| `/lep info` | Show runtime information, platform, dependencies and plugin status |
+| `/lep status` | Alias of `/lep info` |
+| `/lep version` | Alias of `/lep info` |
+| `/lep give <player> <radius> <amount>` | Give protection stones to a player |
+| `/lep check` | Run protection diagnostics |
+| `/lep hooks` | Check optional hook status |
+| `/lep shop` | Open the protection shop |
+| `/lep transfer <protection> <player>` | Transfer a protection to another player |
 
 ---
 
 ## Diagnostics
 
-Run:
+Basic runtime info:
+
+```text
+/lep info
+/lep status
+/lep version
+```
+
+Deep protection diagnostics:
 
 ```text
 /lep check
 ```
 
-This checks for issues such as:
+`/lep info` shows:
+
+- Plugin version
+- Server platform
+- Minecraft version
+- Java version
+- Dependency status
+- Loaded protections
+- Loaded protection stones
+- Runtime hooks
+- Compatibility information
+
+`/lep check` checks for issues such as:
 
 - Missing WorldGuard regions
 - Orphan WorldGuard regions
@@ -239,36 +129,52 @@ This checks for issues such as:
 
 ---
 
-## Repair Commands
+## Give Protection Stone
 
-Repair commands are intentionally separated and controlled.
+```text
+/lep give <player> <radius> <amount>
+```
 
 Example:
 
 ```text
-/lep repair orphan-regions check
+/lep give Steve 8 1
 ```
 
-Then:
+Gives one radius-8 protection stone to Steve.
 
-```text
-/lep repair orphan-regions confirm
-```
-
-The plugin does not automatically delete orphan regions without confirmation.
+The radius must exist in `stones.yml`.
 
 ---
 
-## Tab Completion
-
-LederProtections hides unauthorized tab completions when enabled in config.
-
-Players without admin permission should not see admin-only commands such as:
+## Transfer Protection
 
 ```text
-give
-repair
-sync
-debug
-reload
+/lep transfer <protection> <player>
 ```
+
+Transfers a protection to another player.
+
+This should only be used by trusted administrators.
+
+---
+
+## Permissions
+
+| Permission | Description |
+|---|---|
+| `lederprotections.use` | Allows basic player usage |
+| `lederprotections.shop` | Allows use of the protection shop |
+| `lederprotections.border` | Allows use of protection borders |
+| `lederprotections.info` | Allows access to `/lep info`, `/lep status` and `/lep version` |
+| `lederprotections.admin` | Allows administrative commands |
+| `lederprotections.bypass` | Allows bypassing protection restrictions if configured |
+
+---
+
+## Notes
+
+- Some commands may require additional permissions depending on server configuration.
+- Economy features require Vault and an economy plugin.
+- Protection shop behavior depends on `stones.yml` and `config.yml`.
+- Use `/lep info` when reporting issues.

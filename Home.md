@@ -1,4 +1,5 @@
-# LederProtections is a premium-style protection stone plugin for Minecraft servers, designed to protect lands, bases, chests, players and builds using a clean GUI system, WorldGuard regions, Vault economy support and a custom role-based rule engine.
+# LederProtections
+LederProtections is a premium-style protection stone plugin for Minecraft servers, designed to protect lands, bases, chests, players and builds using a clean GUI system, WorldGuard regions, Vault economy support and a custom role-based rule engine.
 
 The plugin is built with a strong focus on:
 

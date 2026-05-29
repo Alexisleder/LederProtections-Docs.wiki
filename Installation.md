@@ -1,192 +1,216 @@
 # Installation
 
-This page explains how to install **LederProtections** on a Minecraft Paper server.
+This page explains how to install LederProtections on a Minecraft 1.21.x server.
 
-> Current version: **v1.0.0-beta.1**  
-> Target compatibility: **Paper 1.21.x**  
-> Tested on: **Paper 1.21.8**  
-> Required Java version: **Java 21**
+> Current version: v1.0.0-beta.2  
+> Compatible with: Spigot, Paper, Purpur and Pufferfish 1.21.x  
+> Recommended server software: Paper  
+> Required Java version: Java 21  
+> Folia support: Not supported yet
 
 ---
 
 ## Requirements
 
-Before installing LederProtections, make sure your server has:
+Required:
 
-- Paper 1.21.x
+- Spigot, Paper, Purpur or Pufferfish 1.21.x
 - Java 21
 - WorldEdit
 - WorldGuard
 
-Optional but recommended:
+Optional:
 
 - Vault
-- An economy plugin compatible with Vault
+- Economy plugin
 - PlaceholderAPI
-- LuckPerms
 
 ---
 
-## Step 1: Stop Your Server
+## Recommended Setup
 
-Before installing the plugin, stop the server completely.
+Recommended production setup:
 
 ```text
-/stop
+Paper 1.21.x
+Java 21
+WorldEdit
+WorldGuard
+Vault
+Economy plugin
+PlaceholderAPI
+LederProtections
 ```
 
-Do not install or replace the plugin while the server is running.
-
----
-
-## Step 2: Install Required Dependencies
-
-Place these plugins inside your `plugins/` folder:
+Minimum supported setup:
 
 ```text
-WorldEdit.jar
-WorldGuard.jar
-```
-
-If you want economy support, also install:
-
-```text
-Vault.jar
-YourEconomyPlugin.jar
-```
-
-If you want placeholders, install:
-
-```text
-PlaceholderAPI.jar
+Spigot/Paper/Purpur/Pufferfish 1.21.x
+Java 21
+WorldEdit
+WorldGuard
+LederProtections
 ```
 
 ---
 
-## Step 3: Install LederProtections
+## Installation Steps
 
-Place the LederProtections jar inside your `plugins/` folder:
+1. Stop your Minecraft server.
 
-```text
-plugins/LederProtections.jar
-```
+2. Install WorldEdit.
+
+3. Install WorldGuard.
+
+4. Optional: install Vault and an economy plugin if you want to use economy features.
+
+5. Optional: install PlaceholderAPI if you want to use placeholders.
+
+6. Place the LederProtections `.jar` file inside your server `plugins` folder.
+
+7. Start the server.
+
+8. Check the console for startup messages.
+
+9. Use `/plugins` to verify that LederProtections loaded correctly.
+
+10. Use `/lep info` to check runtime information.
 
 ---
 
-## Step 4: Start the Server
+## First Startup
 
-Start your server normally.
+On first startup, LederProtections will generate its configuration files.
 
-On first startup, LederProtections will generate:
+Common generated files include:
 
 ```text
 plugins/LederProtections/config.yml
 plugins/LederProtections/stones.yml
-plugins/LederProtections/protections.yml
 plugins/LederProtections/lang/es.yml
 plugins/LederProtections/lang/en.yml
-plugins/LederProtections/logs/
-plugins/LederProtections/backups/
 ```
+
+Do not edit configuration files while the server is running unless you know what you are doing.
+
+After editing configuration files, restart the server or use the plugin reload command if available.
 
 ---
 
-## Step 5: Check Console
+## Basic Test
 
-A successful startup should show messages similar to:
-
-```text
-[LederProtections] Idioma cargado: es
-[LederProtections] Validación de configuración completada sin advertencias.
-[LederProtections] Economía conectada usando Vault
-[LederProtections] Conexión con WorldGuard y WorldEdit realizada correctamente.
-[LederProtections] LederProtections activado correctamente.
-```
-
-If PlaceholderAPI is installed, you should also see:
+After installation, test these commands:
 
 ```text
-[PlaceholderAPI] Successfully registered internal expansion: lederprotections
-[LederProtections] PlaceholderAPI conectado: expansión %lederprotections_*% registrada correctamente.
-```
-
----
-
-## Step 6: Test Basic Commands
-
-As an administrator, run:
-
-```text
-/lep check
-/lep hooks
-/lep shop
+/lep info
+/lep status
+/lep version
 /p
+/p shop
 /p border
 ```
 
----
-
-## Step 7: Give Yourself a Protection Stone
-
-Use:
+If you are an administrator, you can also test:
 
 ```text
-/lep give <player> <type> <amount>
+/lep give <player> <radius> <amount>
+/lep check
 ```
 
 Example:
 
 ```text
-/lep give Steve 4 1
+/lep give Steve 8 1
 ```
 
-Then place the stone to create your first protection.
-
 ---
 
-## Step 8: Recommended First Test
+## Testing Protection Stones
 
-After installing, test this flow:
+To test protection stones:
 
 1. Give yourself a protection stone.
-2. Place it.
-3. Open `/p`.
-4. Teleport to the protection.
-5. Show the border with `/p border`.
-6. Add a member.
-7. Add a co-owner.
-8. Block a player.
-9. Run `/lep check`.
-
-If everything works, the plugin is ready for beta testing.
+2. Place the protection stone in the world.
+3. Confirm that the protection is created.
+4. Use `/p` to open the protection menu.
+5. Test the management GUI.
+6. Test `/p border`.
+7. Test member management.
+8. Test protection rules.
+9. Restart the server.
+10. Confirm that the protection still exists after restart.
 
 ---
 
-## Updating the Plugin
+## Economy Setup
 
-To update LederProtections:
+Vault is optional, but required for economy features.
 
-1. Stop the server.
-2. Backup `plugins/LederProtections/`.
-3. Replace the jar file.
-4. Start the server.
-5. Check console for warnings.
-6. Run:
+If Vault and an economy plugin are installed, LederProtections can use economy for:
+
+- Buying protection stones
+- Protection upgrades
+- Teleport costs
+
+If Vault is not installed, economy features may be disabled depending on your configuration.
+
+---
+
+## PlaceholderAPI Setup
+
+PlaceholderAPI is optional.
+
+If PlaceholderAPI is installed, LederProtections will register its internal expansion.
+
+Use:
+
+```text
+/papi parse me %lederprotections_total%
+```
+
+or another available LederProtections placeholder to test the integration.
+
+---
+
+## Troubleshooting
+
+Use:
+
+```text
+/lep info
+```
+
+to check:
+
+- Plugin version
+- Server platform
+- Minecraft version
+- WorldGuard status
+- WorldEdit status
+- Vault status
+- PlaceholderAPI status
+- Loaded protections
+- Loaded stones
+- Compatibility information
+
+Use:
 
 ```text
 /lep check
 ```
 
+to check protection data issues such as:
+
+- Missing WorldGuard regions
+- Orphan WorldGuard regions
+- Missing physical stones
+- Desynchronized data
+
 ---
 
 ## Important Notes
 
-Do not manually edit `protections.yml` unless you know what you are doing.
-
-If you edit `config.yml`, `stones.yml`, or language files, restart the server or run:
-
-```text
-/lep reload
-```
-
-Some changes, such as `plugin.yml` changes, require a full server restart.
+- Paper is recommended for production servers.
+- Folia is not supported yet.
+- Minecraft versions before 1.21 are not officially supported.
+- Always test beta versions on a staging server before using them in production.

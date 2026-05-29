@@ -81,9 +81,9 @@ Folia is not supported yet.
 
 LederProtections requires:
 
+- Java 21
 - WorldEdit
 - WorldGuard
-- Java 21
 
 ---
 
@@ -113,3 +113,51 @@ Vault
 Economy plugin
 PlaceholderAPI
 LederProtections
+```
+
+Supported setup:
+
+```text
+Spigot/Paper/Purpur/Pufferfish 1.21.x
+Java 21
+WorldEdit
+WorldGuard
+LederProtections
+```
+
+---
+
+## Getting Started
+
+Useful pages:
+
+- Installation
+- Dependencies
+- Commands
+- Protection Stones
+- Shop and Economy
+- Roles and Members
+- Rules System
+- Upgrades
+- Borders
+- PlaceholderAPI
+- Anti-Exploit Protection
+- Compatibility
+- Changelog
+
+---
+
+## Current Status
+
+LederProtections is currently in beta.
+
+This means the plugin is functional and tested, but server owners should still test each release on a staging server before using it in production.
+
+Current beta focus:
+
+- Compatibility
+- Stability
+- Security
+- Anti-exploit protection
+- Clean configuration
+- Production readiness

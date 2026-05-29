@@ -6,7 +6,7 @@ This page explains compatibility targets for LederProtections.
 
 ## Current Version
 
-```text
+```text 
 LederProtections v1.0.0-beta.2
 
 ---

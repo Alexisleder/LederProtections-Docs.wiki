@@ -1,4 +1,4 @@
-* [Instalation](https://github.com/Alexisleder/LederProtections-Docs/wiki/Installation) 
+* [Installation](https://github.com/Alexisleder/LederProtections-Docs/wiki/Installation) 
 * [Compatibility](https://github.com/Alexisleder/LederProtections-Docs/wiki/Compatibility)
 * [Configuration](https://github.com/Alexisleder/LederProtections-Docs/wiki/Configuration) 
 * [Commands](https://github.com/Alexisleder/LederProtections-Docs/wiki/Commands)

@@ -4,19 +4,78 @@ Frequently asked questions about LederProtections.
 
 ---
 
+## What is LederProtections?
+
+LederProtections is a protection-stone plugin for Minecraft servers.
+
+Players can protect their builds by placing configurable protection stones.
+
+The plugin includes GUI management, WorldGuard integration, Vault economy support, role-based rules, member management, upgrades and anti-exploit protection.
+
+---
+
+## What Minecraft versions are supported?
+
+LederProtections supports:
+
+```text
+Minecraft 1.21.x
+```
+
+Older Minecraft versions before 1.21 are not officially supported.
+
+---
+
+## What server software is supported?
+
+LederProtections supports:
+
+```text
+Spigot 1.21.x
+Paper 1.21.x
+Purpur 1.21.x
+Pufferfish 1.21.x
+```
+
+Paper is recommended for production servers.
+
+---
+
+## Does LederProtections support Folia?
+
+Not yet.
+
+Folia requires additional scheduler and region-thread safety validation.
+
+LederProtections currently supports Spigot, Paper, Purpur and Pufferfish on Minecraft 1.21.x.
+
+---
+
+## Does LederProtections support Fabric, Forge or NeoForge?
+
+No.
+
+LederProtections is a Bukkit/Spigot-style plugin and does not support Fabric, Forge or NeoForge.
+
+---
+
+## Does LederProtections require Paper?
+
+No.
+
+Paper is recommended, but not required.
+
+LederProtections supports Spigot, Paper, Purpur and Pufferfish on Minecraft 1.21.x.
+
+---
+
 ## Does LederProtections require WorldGuard?
 
 Yes.
 
-LederProtections uses WorldGuard as the region backend.
+WorldGuard is required because LederProtections uses WorldGuard as the region backend.
 
----
-
-## Does LederProtections only use WorldGuard flags?
-
-No.
-
-WorldGuard is used as the backend, but LederProtections has its own custom role-based rule engine for more precise control.
+WorldEdit is also required because WorldGuard depends on it.
 
 ---
 
@@ -24,7 +83,13 @@ WorldGuard is used as the backend, but LederProtections has its own custom role-
 
 No.
 
-Vault is optional, but required for economy features such as shop purchases, upgrades, and teleport costs.
+Vault is optional.
+
+Vault is only required if you want to use economy features such as:
+
+- Protection shop
+- Protection upgrades
+- Teleport costs
 
 ---
 
@@ -34,21 +99,51 @@ No.
 
 PlaceholderAPI is optional.
 
-If installed, LederProtections registers an internal expansion:
-
-```text
-%lederprotections_*%
-```
+If PlaceholderAPI is installed, LederProtections registers its placeholders.
 
 ---
 
-## Can players fake protection stones?
+## Why is Paper recommended?
 
-No.
+Paper is recommended because it generally provides better performance and stability for production servers.
 
-Protection stones use server-side PersistentDataContainer validation.
+LederProtections works on Spigot, Paper, Purpur and Pufferfish, but Paper is the recommended platform.
 
-Renaming an item or copying lore is not enough.
+---
+
+## How do players create a protection?
+
+Players create a protection by placing a valid protection stone.
+
+The protection stone creates a protected region using WorldGuard.
+
+---
+
+## Can players manage protections with a GUI?
+
+Yes.
+
+Players can use:
+
+```text
+/p
+```
+
+to open the main protection menu.
+
+---
+
+## Can players buy protection stones?
+
+Yes, if the shop is enabled.
+
+Players can use:
+
+```text
+/p shop
+```
+
+Economy features require Vault and an economy plugin.
 
 ---
 
@@ -56,133 +151,74 @@ Renaming an item or copying lore is not enough.
 
 Yes.
 
-Upgrade paths are configured in `stones.yml`.
+Protection upgrades can be configured in `stones.yml`.
 
-Default path:
-
-```text
-x4 → x8 → x16 → x32 → x64
-```
+Upgrades can require payment if Vault economy support is enabled.
 
 ---
 
-## Can protections overlap?
-
-No.
-
-LederProtections validates overlap before creating or upgrading protections.
-
----
-
-## What happens if protection data becomes corrupted?
-
-LederProtections uses safe saving and backups.
-
-If enabled, it can attempt to restore the latest valid backup.
-
----
-
-## Can I remove orphan WorldGuard regions?
+## Can players see protection borders?
 
 Yes.
+
+Players can use:
+
+```text
+/p border
+```
+
+The border is shown only to the player who executed the command.
+
+---
+
+## What should I do if the plugin does not work?
 
 Use:
 
 ```text
-/lep repair orphan-regions check
-/lep repair orphan-regions confirm
+/lep info
 ```
 
----
+to check platform, dependencies and runtime status.
 
-## Can I restore missing physical stones?
-
-Yes, if the protection still exists in `protections.yml`.
-
-Use:
+Also check:
 
 ```text
-/lep repair missing-stones check
-/lep repair missing-stones confirm
+/lep check
 ```
 
-The plugin only restores the stone if the block is air.
+to detect protection data issues.
 
 ---
 
-## Does `/p border` place blocks?
+## What should I include when reporting a bug?
 
-No.
+Include:
 
-It only displays particles to the player who executed the command.
-
----
-
-## Are older Minecraft versions supported?
-
-Not officially in this beta.
-
-Current target:
-
-```text
-Paper 1.21.x
-```
-
-Tested on:
-
-```text
-Paper 1.21.8
-```
+- Server software and version
+- Minecraft version
+- LederProtections version
+- WorldGuard version
+- WorldEdit version
+- Vault version if used
+- PlaceholderAPI version if used
+- Economy plugin if used
+- Output of `/lep info`
+- Console error logs
+- Steps to reproduce the issue
 
 ---
 
-## Can I customize messages?
+## Is LederProtections stable?
+
+LederProtections is currently in beta.
+
+It has been tested on Spigot, Paper, Purpur and Pufferfish 1.21.x, but server owners should still test each release on a staging server before using it in production.
+
+---
+
+## Is LederProtections free?
 
 Yes.
 
-Language files are located in:
-
-```text
-plugins/LederProtections/lang/
-```
-
-Default languages:
-
-```text
-es
-en
-```
-
----
-
-## Can I customize protection stones?
-
-Yes.
-
-Edit:
-
-```text
-plugins/LederProtections/stones.yml
-```
-
-You can customize:
-
-- material
-- name
-- lore
-- radius
-- permission
-- price
-- upgrade path
-- shop status
-- limits
-
----
-
-## Can I use this on a production server?
-
-This version is a beta.
-
-It is suitable for closed beta testing and server-owner testing.
-
-Always keep backups before using any beta plugin on a public server.
+LederProtections is designed to provide a premium-style protection experience for free.

@@ -1,20 +1,20 @@
-# **LederProtections**
-
-**LederProtections** is a premium-style protection stone plugin for **Minecraft Paper servers**, designed to protect lands, bases, chests, players, and builds using a clean GUI system, WorldGuard regions, Vault economy support, and a custom role-based rule engine.
+# LederProtections is a premium-style protection stone plugin for Minecraft servers, designed to protect lands, bases, chests, players and builds using a clean GUI system, WorldGuard regions, Vault economy support and a custom role-based rule engine.
 
 The plugin is built with a strong focus on:
 
-* - Security
-* - Performance
-* - Anti-exploit protection
-* - Clean user experience
-* - Server-owner control
-* - Modern Paper compatibility
+- Security
+- Performance
+- Anti-exploit protection
+- Clean user experience
+- Server-owner control
+- Spigot/Paper/Purpur/Pufferfish compatibility
 
-> Current version: **v1.0.0-beta.1**  
-> Target compatibility: **Paper 1.21.x**  
-> Tested on: **Paper 1.21.8**  
-> Required Java version: **Java 21**
+> Current version: v1.0.0-beta.2  
+> Target compatibility: Minecraft 1.21.x  
+> Tested on: Spigot, Paper, Purpur and Pufferfish 1.21.x  
+> Recommended server software: Paper  
+> Required Java version: Java 21  
+> Folia support: Not supported yet
 
 ---
 

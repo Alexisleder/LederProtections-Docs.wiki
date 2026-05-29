@@ -1,1 +1,5 @@
-[Instalation](https://github.com/Alexisleder/LederProtections-Docs/wiki/Installation) [Dependencies](https://github.com/Alexisleder/LederProtections-Docs/wiki/Dependencies) [Configuration](https://github.com/Alexisleder/LederProtections-Docs/wiki/Configuration) [FAQ](https://github.com/Alexisleder/LederProtections-Docs/wiki/FAQ)
+[Instalation](https://github.com/Alexisleder/LederProtections-Docs/wiki/Installation) 
+[Compatibility](https://github.com/Alexisleder/LederProtections-Docs/wiki/Compatibility)
+[Dependencies](https://github.com/Alexisleder/LederProtections-Docs/wiki/Dependencies) 
+[FAQ](https://github.com/Alexisleder/LederProtections-Docs/wiki/FAQ) 
+[Commands](https://github.com/Alexisleder/LederProtections-Docs/wiki/Commands)

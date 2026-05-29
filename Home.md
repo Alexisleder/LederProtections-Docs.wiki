@@ -1,17 +1,19 @@
 # LederProtections
-LederProtections is a premium-style protection stone plugin for Minecraft servers, designed to protect lands, bases, chests, players and builds using a clean GUI system, WorldGuard regions, Vault economy support and a custom role-based rule engine.
 
-The plugin is built with a strong focus on:
+LederProtections is a modern protection-stone plugin for Minecraft servers, designed to protect lands, bases, chests, players and builds using configurable protection blocks, WorldGuard regions, Vault economy support and a custom role-based rule engine.
+
+The plugin focuses on:
 
 - Security
 - Performance
 - Anti-exploit protection
 - Clean user experience
 - Server-owner control
-- Spigot/Paper/Purpur/Pufferfish compatibility
+- GUI-based management
+- Spigot, Paper, Purpur and Pufferfish compatibility
 
 > Current version: v1.0.0-beta.2  
-> Target compatibility: Minecraft 1.21.x  
+> Minecraft compatibility: 1.21.x  
 > Tested on: Spigot, Paper, Purpur and Pufferfish 1.21.x  
 > Recommended server software: Paper  
 > Required Java version: Java 21  
@@ -19,90 +21,95 @@ The plugin is built with a strong focus on:
 
 ---
 
+## What is LederProtections?
+
+LederProtections allows players to protect areas by placing special protection stones.
+
+Each protection stone creates a protected region where the owner can manage:
+
+- Members
+- Co-owners
+- Visitors
+- Blocked players
+- Role-based rules
+- Teleportation
+- Protection borders
+- Upgrades
+- Economy costs
+
+The system is designed to be easy for players while still giving server owners strong control over permissions, costs, limits and protection behavior.
+
+---
+
 ## Main Features
 
-### Protection Stones
-
-Players can create protected areas by placing configurable protection stones.
-
-Default protection sizes:
-
-| Stone | Radius |
-|---|---:|
-| x4 | 4 blocks |
-| x8 | 8 blocks |
-| x16 | 16 blocks |
-| x32 | 32 blocks |
-| x64 | 64 blocks |
-
-Each stone can have:
-
-- Custom material
-- Custom display name
-- Custom lore
-- Custom price
-- Custom permission
-- Custom maximum protections
-- Upgrade target
-- Shop availability
+- Configurable protection stones.
+- Different protection sizes.
+- Protection shop.
+- Protection upgrades.
+- Protection teleport system.
+- GUI-based management.
+- Member and co-owner management.
+- Visitor and blocked-player control.
+- Role-based protection rules.
+- Protection border preview.
+- Vault economy support.
+- PlaceholderAPI support.
+- WorldGuard and WorldEdit integration.
+- English and Spanish language files.
+- Anti-exploit protection for GUIs and protected areas.
+- Runtime diagnostic command with `/lep info`.
 
 ---
 
-## WorldGuard Backend
+## Compatibility
 
-LederProtections uses **WorldGuard** as the region backend, but it does not depend only on WorldGuard flags for gameplay rules.
+LederProtections is compatible with:
 
-Instead, it includes its own custom rule engine on top of WorldGuard, giving server owners more precise control over what each role can do inside a protection.
+- Spigot 1.21.x
+- Paper 1.21.x
+- Purpur 1.21.x
+- Pufferfish 1.21.x
 
----
+Paper is recommended for production servers.
 
-## Role-Based Rule System
-
-Each protection supports different roles:
-
-| Role | Description |
-|---|---|
-| Owner | Main owner of the protection |
-| Co-owner | Trusted player with configurable management permissions |
-| Member | Allowed player with normal access |
-| Visitor | Any player without special access |
-| Blocked | Player explicitly blocked from the protection |
-| Admin | Player with global bypass permission |
-
-Rules can control actions such as:
-
-- Breaking blocks
-- Placing blocks
-- Opening containers
-- Using doors, buttons, levers and trapdoors
-- PvP
-- Item pickup/drop
-- Entity interaction
-- Hopper interaction
-- Redstone interaction
-- Projectile access
-- And more
+Folia is not supported yet.
 
 ---
 
-## GUI Management
+## Required Dependencies
 
-Players can manage their protections using a clean inventory GUI.
+LederProtections requires:
 
-Main GUI features:
+- WorldEdit
+- WorldGuard
+- Java 21
 
-- Protection list
-- Teleport to protection
-- Protection management menu
-- Member management
-- Co-owner management
-- Blocked player management
-- Rule configuration
-- Protection upgrades
-- Shop access
-- Visual border display
+---
 
-Default command:
+## Optional Dependencies
+
+LederProtections can also integrate with:
+
+- Vault
+- PlaceholderAPI
+
+Vault is required only if you want to use economy features such as shop purchases, upgrades or teleport costs.
+
+PlaceholderAPI is optional and enables LederProtections placeholders for other plugins.
+
+---
+
+## Recommended Setup
+
+Recommended production setup:
 
 ```text
-/p
+Paper 1.21.x
+Java 21
+WorldEdit
+WorldGuard
+Vault
+Economy plugin
+PlaceholderAPI
+LederProtections

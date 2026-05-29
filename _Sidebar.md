@@ -1,0 +1,1 @@
+[Instalation](https://github.com/Alexisleder/LederProtections-Docs/wiki/Installation) [Dependencies](https://github.com/Alexisleder/LederProtections-Docs/wiki/Dependencies) [Configuration](https://github.com/Alexisleder/LederProtections-Docs/wiki/Configuration) [FAQ](https://github.com/Alexisleder/LederProtections-Docs/wiki/FAQ)

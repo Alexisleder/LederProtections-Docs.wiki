@@ -2,7 +2,7 @@
 
 This page explains how to install LederProtections on a Minecraft 1.21.x server.
 
-> Current version: v1.0.0-beta.2  
+> Current version: v1.0.0-beta.3
 > Compatible with: Spigot, Paper, Purpur and Pufferfish 1.21.x  
 > Recommended server software: Paper  
 > Required Java version: Java 21  

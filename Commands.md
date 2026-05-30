@@ -81,6 +81,8 @@ The border is shown only to the player who executed the command.
 
 | Command | Description |
 |---|---|
+| `/lep admin` | Open the admin protection browser |
+| `/lep protections` | Alias for the admin protection browser |
 | `/lep info` | Show runtime information, platform, dependencies and plugin status |
 | `/lep status` | Alias of `/lep info` |
 | `/lep version` | Alias of `/lep info` |

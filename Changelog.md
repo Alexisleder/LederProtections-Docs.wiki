@@ -4,6 +4,63 @@ This page contains the public changelog for LederProtections.
 
 ---
 
+## v1.0.0-beta.3
+
+Production hardening and admin tools update.
+
+### Added
+
+- Added `/lep admin`, a dedicated admin GUI to browse all server protections.
+- Added `lederprotections.admin.protections` permission.
+- Added owner, location, type, size and member information to the admin protection browser.
+- Added safer persistence handling for protection updates.
+- Added better protection data recovery behavior through safer save handling.
+
+### Changed
+
+- `/p` now only shows protections where the player has a normal relationship, such as owner, co-owner or member.
+- Admins no longer see every server protection in the normal player menu.
+- Global protection browsing is now separated into `/lep admin`.
+- Improved command permission handling.
+- Improved optional protection ID behavior in commands.
+- Improved economy transaction safety for shop purchases, upgrades and teleport costs.
+
+### Fixed
+
+- Fixed shop purchases with full inventory. The player is no longer charged and the item is no longer dropped on the ground.
+- Fixed PvP denial behavior to prevent unwanted knockback.
+- Reduced PvP denial message spam.
+- Improved protection update handling so commands and GUIs no longer show success if saving fails.
+- Improved consistency between protection data, lookup index and WorldGuard updates.
+
+### Security and Stability
+
+- Hardened command permissions.
+- Hardened optional protection ID parsing.
+- Hardened persistence handling for protection updates.
+- Hardened economy transactions.
+- Hardened GUI and admin browsing behavior.
+- Improved safe handling of failed protection saves.
+
+### Supported
+
+- Spigot 1.21.x
+- Paper 1.21.x
+- Purpur 1.21.x
+- Pufferfish 1.21.x
+- Java 21
+- WorldGuard
+- WorldEdit
+- Vault
+- PlaceholderAPI
+
+### Notes
+
+- Paper is recommended for production servers.
+- Folia is not supported yet.
+- Older Minecraft versions before 1.21 are not officially supported.
+- This is still a beta release. Testing on a staging server is recommended before production usage.
+
 ## v1.0.0-beta.2
 
 Compatibility and stability update for Minecraft 1.21.x.

@@ -99,6 +99,22 @@ The border is shown only to the player who executed the command.
 /lep admin
 /lep protections
 ```
+Opens the admin protection browser.
+
+This GUI allows staff to view all protections on the server with useful information such as:
+
+Protection name
+Protection ID
+Owner
+Type
+World
+Stone location
+Protection size
+Co-owner count
+Member count
+Blocked player count
+
+Left click teleports to the protection.
 
 ## Diagnostics
 

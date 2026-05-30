@@ -59,6 +59,11 @@ The system is designed to be easy for players while still giving server owners s
 - English and Spanish language files.
 - Anti-exploit protection for GUIs and protected areas.
 - Runtime diagnostic command with `/lep info`.
+- Dedicated admin protection browser with `/lep admin`.
+- Separate personal protection menu and admin global browser.
+- Safer persistence handling for protection updates.
+- Hardened economy transactions.
+- PvP denial without unwanted knockback or chat spam.
 
 ---
 

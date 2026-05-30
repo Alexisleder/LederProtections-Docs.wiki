@@ -97,7 +97,8 @@ The border is shown only to the player who executed the command.
 
 ```text
 /lep admin
-/lep protections```
+/lep protections
+```
 
 ## Diagnostics
 

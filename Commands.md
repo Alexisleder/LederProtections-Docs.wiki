@@ -193,6 +193,7 @@ This should only be used by trusted administrators.
 | `lederprotections.info` | Allows access to `/lep info`, `/lep status` and `/lep version` |
 | `lederprotections.admin` | Allows administrative commands |
 | `lederprotections.bypass` | Allows bypassing protection restrictions if configured |
+| `lederprotections.admin.protections` | Allows opening the admin protection browser with `/lep admin` |
 
 ---
 

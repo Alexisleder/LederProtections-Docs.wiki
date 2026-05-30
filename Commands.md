@@ -93,6 +93,11 @@ The border is shown only to the player who executed the command.
 | `/lep transfer <protection> <player>` | Transfer a protection to another player |
 
 ---
+## Admin Protection Browser
+
+```text
+/lep admin
+/lep protections```
 
 ## Diagnostics
 

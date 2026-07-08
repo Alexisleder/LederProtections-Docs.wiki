@@ -8,6 +8,7 @@
       ├─ en.yml
       └─ es.yml
 </code></pre><p>Main files:</p>
+
 | File | Purpose |
 | -- | -- |
 | config.yml | Main plugin configuration. |

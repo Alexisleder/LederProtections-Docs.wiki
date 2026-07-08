@@ -1,224 +1,415 @@
 # FAQ
 
-Frequently asked questions about LederProtections.
+This page answers common questions about **LederProtections**.
 
 ---
 
-## What is LederProtections?
+## General Questions
 
-LederProtections is a protection-stone plugin for Minecraft servers.
+### What is LederProtections?
 
-Players can protect their builds by placing configurable protection stones.
+LederProtections is a modern protection-stone plugin for Minecraft servers.
 
-The plugin includes GUI management, WorldGuard integration, Vault economy support, role-based rules, member management, upgrades and anti-exploit protection.
+It lets players protect their builds using configurable protection stones, GUIs, WorldGuard regions, role-based rules, upgrades, economy features and anti-exploit protection.
 
 ---
 
-## What Minecraft versions are supported?
+### Is LederProtections free?
 
-LederProtections supports:
+Yes.
+
+LederProtections is distributed as a free plugin.
+
+The source code is currently private.
+
+---
+
+### Is LederProtections open source?
+
+Not currently.
+
+The source code is private while the project continues to mature.
+
+The plugin may become open source in the future under clear terms.
+
+---
+
+### What Minecraft versions are supported?
+
+LederProtections v1.0.0 supports:
 
 ```text
 Minecraft 1.21.x
 ```
 
-Older Minecraft versions before 1.21 are not officially supported.
+Older versions before 1.21 are not officially supported.
 
 ---
 
-## What server software is supported?
+### What server software is supported?
 
-LederProtections supports:
+LederProtections has been tested on:
 
-```text
-Spigot 1.21.x
-Paper 1.21.x
-Purpur 1.21.x
-Pufferfish 1.21.x
-```
+| Server software | Status |
+|---|---|
+| Spigot 1.21.x | Supported |
+| Paper 1.21.x | Supported and recommended |
+| Purpur 1.21.x | Supported |
+| Pufferfish 1.21.x | Supported |
 
 Paper is recommended for production servers.
 
 ---
 
-## Does LederProtections support Folia?
+## Dependency Questions
 
-Not yet.
-
-Folia requires additional scheduler and region-thread safety validation.
-
-LederProtections currently supports Spigot, Paper, Purpur and Pufferfish on Minecraft 1.21.x.
-
----
-
-## Does LederProtections support Fabric, Forge or NeoForge?
-
-No.
-
-LederProtections is a Bukkit/Spigot-style plugin and does not support Fabric, Forge or NeoForge.
-
----
-
-## Does LederProtections require Paper?
-
-No.
-
-Paper is recommended, but not required.
-
-LederProtections supports Spigot, Paper, Purpur and Pufferfish on Minecraft 1.21.x.
-
----
-
-## Does LederProtections require WorldGuard?
+### Do I need WorldGuard?
 
 Yes.
 
-WorldGuard is required because LederProtections uses WorldGuard as the region backend.
-
-WorldEdit is also required because WorldGuard depends on it.
+LederProtections uses WorldGuard as the region backend.
 
 ---
 
-## Does LederProtections require Vault?
+### Do I need WorldEdit?
+
+Yes.
+
+WorldGuard requires WorldEdit, and LederProtections depends on WorldGuard working correctly.
+
+---
+
+### Do I need Vault?
+
+Only if you want economy features.
+
+Vault is needed for:
+
+- protection shop purchases;
+- paid protection upgrades;
+- teleport costs.
+
+If you do not use economy features, Vault is optional.
+
+---
+
+### Does Vault provide money by itself?
 
 No.
 
-Vault is optional.
+Vault is only a bridge between plugins.
 
-Vault is only required if you want to use economy features such as:
-
-- Protection shop
-- Protection upgrades
-- Teleport costs
+You still need a Vault-compatible economy plugin.
 
 ---
 
-## Does LederProtections require PlaceholderAPI?
+### Do I need PlaceholderAPI?
+
+Only if you want to use LederProtections placeholders in other plugins.
+
+LederProtections can run without PlaceholderAPI.
+
+---
+
+## Protection Questions
+
+### How do players create protections?
+
+Players create protections by placing a valid protection stone in the world.
+
+If the area is valid, LederProtections creates a WorldGuard-backed protection and assigns ownership to the player.
+
+---
+
+### Can protections overlap?
+
+LederProtections can prevent protection overlap.
+
+It is recommended to keep overlap prevention enabled.
+
+---
+
+### What happens when a protection stone is broken?
+
+This depends on configuration.
+
+Common behavior:
+
+| Setting | Behavior |
+|---|---|
+| Remove region on break | The protection is removed. |
+| Return stone on break | The protection stone is returned. |
+| Keep protection | The protection remains depending on configuration. |
+
+---
+
+### Can players upgrade protections?
+
+Yes, if upgrades are configured.
+
+Upgrade paths are configured in `stones.yml`.
+
+Example:
+
+```text
+x4 → x8 → x16 → x32 → x64
+```
+
+---
+
+### Can upgrades cost money?
+
+Yes.
+
+Paid upgrades require Vault and a compatible economy plugin.
+
+---
+
+## GUI Questions
+
+### What does `/p` do?
+
+`/p` opens the player's personal protection menu.
+
+It shows protections where the player has a normal role, such as owner, co-owner or member.
+
+---
+
+### Do administrators see all protections in `/p`?
 
 No.
 
-PlaceholderAPI is optional.
+Administrators do not automatically see every server protection in `/p`.
 
-If PlaceholderAPI is installed, LederProtections registers its placeholders.
+Use this command for administrative browsing:
 
----
-
-## Why is Paper recommended?
-
-Paper is recommended because it generally provides better performance and stability for production servers.
-
-LederProtections works on Spigot, Paper, Purpur and Pufferfish, but Paper is the recommended platform.
+```text
+/lep admin
+```
 
 ---
 
-## How do players create a protection?
+### Why separate `/p` and `/lep admin`?
 
-Players create a protection by placing a valid protection stone.
-
-The protection stone creates a protected region using WorldGuard.
+This keeps the player menu clean and prevents administrators from mixing their personal protections with all server protections.
 
 ---
 
-## Can players manage protections with a GUI?
+### Can players steal items from plugin GUIs?
+
+LederProtections includes GUI hardening against common inventory tricks such as shift-click, number-key swaps, double-click, dragging and dropping.
+
+If you find a GUI issue, report it with reproduction steps.
+
+---
+
+## Economy Questions
+
+### Why does the shop not work?
+
+Check that:
+
+- the shop is enabled;
+- Vault is installed;
+- an economy plugin is installed;
+- the player has permission;
+- the player has enough money;
+- the player has inventory space.
+
+---
+
+### Why are upgrades free?
+
+Check that:
+
+- upgrade costs are configured;
+- Vault is installed;
+- an economy plugin is installed;
+- economy support is enabled.
+
+---
+
+### Why is teleport cost not charged?
+
+Check that:
+
+- teleport cost is enabled;
+- the cost is greater than `0`;
+- Vault is installed;
+- an economy plugin is installed;
+- the teleport actually completes.
+
+Teleport cost should not be charged if teleport is cancelled.
+
+---
+
+## Update Checker Questions
+
+### Does the update checker install updates?
+
+No.
+
+It only checks Modrinth and notifies administrators when a newer version is available.
+
+---
+
+### Does the update checker download files?
+
+No.
+
+It does not download plugin jars automatically.
+
+---
+
+### Can I disable the update checker?
 
 Yes.
 
-Players can use:
+In `config.yml`:
 
-```text
-/p
+```yml
+update-checker:
+  enabled: false
 ```
-
-to open the main protection menu.
 
 ---
 
-## Can players buy protection stones?
+### Why does `/lep version` say the installed version is newer?
 
-Yes, if the shop is enabled.
+This can happen if you are testing a local version before it is published on Modrinth.
 
-Players can use:
-
-```text
-/p shop
-```
-
-Economy features require Vault and an economy plugin.
+It can also happen if Modrinth has not updated yet.
 
 ---
 
-## Can protections be upgraded?
+## Anti-Exploit Questions
+
+### Are pistons protected?
 
 Yes.
 
-Protection upgrades can be configured in `stones.yml`.
-
-Upgrades can require payment if Vault economy support is enabled.
+LederProtections includes checks for piston-based boundary bypasses.
 
 ---
 
-## Can players see protection borders?
+### Are hoppers protected?
 
 Yes.
 
-Players can use:
-
-```text
-/p border
-```
-
-The border is shown only to the player who executed the command.
+LederProtections includes checks to prevent unauthorized hopper extraction from protected inventories.
 
 ---
 
-## What should I do if the plugin does not work?
+### Are dispenser arrows protected?
 
-Use:
+Yes.
 
-```text
-/lep info
-```
-
-to check platform, dependencies and runtime status.
-
-Also check:
-
-```text
-/lep check
-```
-
-to detect protection data issues.
+Dispenser-fired projectile damage is blocked when it crosses protection boundaries.
 
 ---
 
-## What should I include when reporting a bug?
+### Are explosions protected?
+
+LederProtections includes explosion protection checks for protected areas.
+
+Always test TNT and explosion behavior after changing protection rules or other explosion-related plugins.
+
+---
+
+### Is PvP protected?
+
+LederProtections can block PvP damage and related knockback behavior depending on protection rules.
+
+---
+
+## Troubleshooting Questions
+
+### The plugin does not load. What should I check?
+
+Check:
+
+- Java 21;
+- Minecraft 1.21.x;
+- WorldEdit installed;
+- WorldGuard installed;
+- no duplicate LederProtections jars;
+- console errors.
+
+---
+
+### `/p` does not open. What should I check?
+
+Check:
+
+- the player has permission;
+- the plugin loaded correctly;
+- there are no console errors;
+- the command is not overridden by another plugin.
+
+---
+
+### A player cannot create a protection. What should I check?
+
+Check:
+
+- the player has permission for that stone;
+- the stone exists in `stones.yml`;
+- the area does not overlap another protection;
+- the player has not reached a protection limit;
+- WorldGuard and WorldEdit are working.
+
+---
+
+### A protection disappeared. What should I check?
+
+Check:
+
+- whether the protection stone was broken;
+- configuration for removing regions on break;
+- WorldGuard region data;
+- LederProtections data;
+- backups;
+- console errors.
+
+---
+
+### Placeholders do not work. What should I check?
+
+Check:
+
+- PlaceholderAPI is installed;
+- the server was restarted;
+- LederProtections registered its expansion;
+- the placeholder is typed correctly;
+- the plugin using the placeholder supports PlaceholderAPI.
+
+---
+
+## Support Questions
+
+### What should I include when reporting an issue?
 
 Include:
 
-- Server software and version
-- Minecraft version
-- LederProtections version
-- WorldGuard version
-- WorldEdit version
-- Vault version if used
-- PlaceholderAPI version if used
-- Economy plugin if used
-- Output of `/lep info`
-- Console error logs
-- Steps to reproduce the issue
+- server software and version;
+- Minecraft version;
+- LederProtections version;
+- WorldGuard version;
+- WorldEdit version;
+- Vault version, if used;
+- PlaceholderAPI version, if used;
+- economy plugin, if used;
+- output of `/lep info`;
+- output of `/lep version`;
+- console errors;
+- steps to reproduce the issue.
 
 ---
 
-## Is LederProtections stable?
+## Recommended Next Pages
 
-LederProtections is currently in beta.
-
-It has been tested on Spigot, Paper, Purpur and Pufferfish 1.21.x, but server owners should still test each release on a staging server before using it in production.
-
----
-
-## Is LederProtections free?
-
-Yes.
-
-LederProtections is designed to provide a premium-style protection experience for free.
+- [[Installation]]
+- [[Commands]]
+- [[Permissions]]
+- [[Diagnostics]]
+- [[Anti-Exploit Protection]]

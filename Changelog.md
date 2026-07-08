@@ -1,163 +1,283 @@
 # Changelog
 
-This page contains the public changelog for LederProtections.
+## LederProtections v1.0.0
 
----
+First stable release of LederProtections for Minecraft 1.21.x servers.
 
-## v1.0.0-beta.3
+This release includes all protection, GUI, economy, role-management, diagnostics, update-checker and security hardening work completed during the beta cycle.
 
-Production hardening and admin tools update.
-
-### Added
-
-- Added `/lep admin`, a dedicated admin GUI to browse all server protections.
-- Added `lederprotections.admin.protections` permission.
-- Added owner, location, type, size and member information to the admin protection browser.
-- Added safer persistence handling for protection updates.
-- Added better protection data recovery behavior through safer save handling.
-
-### Changed
-
-- `/p` now only shows protections where the player has a normal relationship, such as owner, co-owner or member.
-- Admins no longer see every server protection in the normal player menu.
-- Global protection browsing is now separated into `/lep admin`.
-- Improved command permission handling.
-- Improved optional protection ID behavior in commands.
-- Improved economy transaction safety for shop purchases, upgrades and teleport costs.
-
-### Fixed
-
-- Fixed shop purchases with full inventory. The player is no longer charged and the item is no longer dropped on the ground.
-- Fixed PvP denial behavior to prevent unwanted knockback.
-- Reduced PvP denial message spam.
-- Improved protection update handling so commands and GUIs no longer show success if saving fails.
-- Improved consistency between protection data, lookup index and WorldGuard updates.
-
-### Security and Stability
-
-- Hardened command permissions.
-- Hardened optional protection ID parsing.
-- Hardened persistence handling for protection updates.
-- Hardened economy transactions.
-- Hardened GUI and admin browsing behavior.
-- Improved safe handling of failed protection saves.
-
-### Supported
+### Compatibility
 
 - Spigot 1.21.x
 - Paper 1.21.x
 - Purpur 1.21.x
 - Pufferfish 1.21.x
-- Java 21
-- WorldGuard
-- WorldEdit
-- Vault
-- PlaceholderAPI
 
-### Notes
+Paper remains recommended for production servers.
 
-- Paper is recommended for production servers.
-- Folia is not supported yet.
-- Older Minecraft versions before 1.21 are not officially supported.
-- This is still a beta release. Testing on a staging server is recommended before production usage.
+### Highlights
 
-## v1.0.0-beta.2
-
-Compatibility and stability update for Minecraft 1.21.x.
-
-### Added
-
-- Tested support for Spigot 1.21.x.
-- Confirmed compatibility with Paper 1.21.x.
-- Confirmed compatibility with Purpur 1.21.x.
-- Confirmed compatibility with Pufferfish 1.21.x.
-- Added `/lep info`, `/lep status` and `/lep version` diagnostic commands.
-- Added runtime platform detection.
-- Added improved compatibility documentation.
-
-### Changed
-
-- Migrated the visual layer to Bukkit/Spigot-compatible APIs.
-- Removed the mandatory Adventure/Paper runtime requirement for messages, GUIs and items.
-- Updated compatibility target from Paper-only to Spigot/Paper/Purpur/Pufferfish 1.21.x.
-- Paper is now recommended instead of required.
-- Updated release documentation for public beta usage.
-
-### Fixed
-
-- Fixed startup failure on Spigot caused by missing `net.kyori.adventure.text.Component`.
-- Improved GUI protection against shift-click, drag, hotbar swap, double click and ghost items.
-- Improved inventory synchronization when closing GUIs quickly on Spigot.
-- Improved overall stability for menus, shop, members, rules and confirmation screens.
-
-### Supported
-
-- Spigot 1.21.x
-- Paper 1.21.x
-- Purpur 1.21.x
-- Pufferfish 1.21.x
-- Java 21
-- WorldGuard
-- WorldEdit
-- Vault
-- PlaceholderAPI
-
-### Notes
-
-- Paper is recommended for production servers.
-- Folia is not supported yet.
-- Older Minecraft versions before 1.21 are not officially supported in this beta.
-- This is still a beta release. Testing on a staging server is recommended before production usage.
-
----
-
-## v1.0.0-beta.1
-
-Initial public beta release.
-
-### Added
-
-- Protection stones.
-- Configurable protection sizes.
-- WorldGuard region integration.
-- WorldEdit dependency support.
-- Protection creation by placing stones.
-- Protection removal when breaking stones.
-- Configurable return of protection stones.
-- Configurable protection shop.
-- Vault economy support.
-- Teleport system.
-- Teleport warmup.
-- Teleport movement cancellation.
-- Protection border preview.
-- GUI-based protection management.
-- Protection list GUI.
-- Protection management GUI.
-- Members GUI.
-- Co-owner support.
-- Visitor rules.
-- Blocked player support.
-- Role-based protection rules.
+- WorldGuard-backed protection stones.
+- Custom internal rule engine for protection actions.
+- Personal protection GUI through `/p`.
+- Dedicated administrative protection browser through `/lep admin`.
+- Protection member, co-owner and owner role management.
+- Protection transfer support.
+- Protection rename support.
 - Protection upgrades.
-- PlaceholderAPI support.
-- English language file.
-- Spanish language file.
-- Configuration validation.
-- Anti-exploit protections.
-- Protection diagnostics.
-- Repair commands.
-- Debug logging options.
+- Optional Vault economy support.
+- Optional protection shop.
+- Protection teleport support with cooldown and movement checks.
+- PlaceholderAPI expansion.
+- Runtime diagnostics through `/lep info`, `/lep status`, `/lep version` and `/lep check`.
+- Modrinth-based update checker.
+- Full beta-cycle hardening for GUIs, permissions, persistence and protection bypasses.
 
-### Supported
+### Changed
 
-- Java 21
-- Minecraft 1.21.x
-- WorldGuard
-- WorldEdit
-- Vault
-- PlaceholderAPI
+- Promoted the plugin from beta to the first stable `v1.0.0` release.
+- Cleaned up `/lep version` so it now focuses on the plugin core version and update-checker status.
+- Kept `/lep check` focused on protection diagnostics instead of version information.
+- Kept `/lep info` and `/lep status` as broader runtime diagnostic commands.
 
 ### Notes
 
-- This was the first public beta.
-- Paper was the original recommended target.
+- The update checker does not download, install, replace or modify plugin files automatically.
+- The update checker only checks Modrinth and notifies administrators when a newer version is available.
+- Documentation updates for the stable release are handled separately in the public documentation repository.
+
+---
+
+## LederProtections v1.0.0-beta.8
+
+Security fix beta for dispenser projectile protection bypasses.
+
+### Fixed
+
+- Fixed a protection bypass where dispensers could shoot arrows across protection borders and damage players.
+- Blocked dispenser-fired projectile damage when crossing from outside into a protection.
+- Blocked dispenser-fired projectile damage when crossing from inside a protection to outside.
+- Blocked dispenser-fired projectile damage when crossing between different protections.
+- Preserved normal projectile behavior when the dispenser and target are in the same protection context.
+
+### Notes
+
+- Projectiles that do not cross protection boundaries keep their normal behavior.
+- This version became the final beta base for the first stable release.
+
+---
+
+## LederProtections v1.0.0-beta.7
+
+Polish beta for update-checker visibility and PvP knockback handling.
+
+### Changed
+
+- Improved Modrinth update-checker console output.
+- The update checker now reports when the installed version is already up to date.
+- The update checker now reports when the installed version is newer than the latest version currently published on Modrinth.
+- Reworked PvP knockback handling to avoid deprecated Bukkit/Paper event usage.
+
+### Fixed
+
+- Removed the startup warning caused by the deprecated `EntityKnockbackByEntityEvent`.
+- Preserved PvP/knockback protection behavior after replacing the deprecated event handling.
+
+### Notes
+
+- The update checker remains informational only.
+- It does not download or install updates automatically.
+
+---
+
+## LederProtections v1.0.0-beta.6
+
+Update-checker beta.
+
+### Added
+
+- Added a Modrinth-based update checker.
+- Added startup update checking.
+- Added administrator join notifications when a newer version is available.
+- Added `lederprotections.update` permission for update notifications.
+- Added update-checker messages to the language files.
+
+### Changed
+
+- Update source is handled internally by the plugin.
+- Download redirection points to the public Modrinth project page.
+- Simplified update-checker configuration.
+
+### Configuration
+
+```yml
+update-checker:
+  enabled: true
+  check-on-startup: true
+  notify-admins-on-join: true
+```
+
+### Notes
+
+- The update checker only checks Modrinth for available versions.
+- The update checker does not download, install or replace files automatically.
+- This version is the first version capable of detecting future updates.
+
+---
+
+## LederProtections v1.0.0-beta.5
+
+Stability and compatibility beta.
+
+### Compatibility
+
+- Confirmed compatibility across Minecraft 1.21.x.
+- Confirmed compatibility with Spigot.
+- Confirmed compatibility with Paper.
+- Confirmed compatibility with Purpur.
+- Confirmed compatibility with Pufferfish.
+
+Paper remains recommended for production servers.
+
+### Changed
+
+- Continued polishing the separation between the personal protection GUI and the admin protection browser.
+- Improved GUI behavior across Spigot-compatible servers.
+- Improved compatibility behavior for Paper forks.
+- Improved protection listing behavior for administrators.
+- Improved internal handling for translated role/group names.
+- Improved general runtime stability before the update-checker integration.
+
+### Fixed
+
+- Fixed additional missing-message cases.
+- Improved GUI extraction protection for Spigot behavior.
+- Reduced unwanted feedback from fake-player combat interactions.
+- Improved protection border particle behavior so border previews are shown only to the requesting player.
+- Improved shop behavior when player inventory state changes.
+- Improved upgrade validation and protected-area checks.
+
+### Notes
+
+- This beta focused on stability and compatibility before adding the update checker.
+
+---
+
+## LederProtections v1.0.0-beta.4
+
+GUI, command and rule-engine polish beta.
+
+### Changed
+
+- Improved `/p` personal GUI behavior.
+- Improved `/lep admin` administrative GUI behavior.
+- Improved protection member-management GUI interactions.
+- Improved protection role handling for owner, co-owner, member and visitor contexts.
+- Improved command routing for protection management commands.
+- Improved internal rule checks for protected interactions.
+- Improved validation for protection upgrades and region changes.
+
+### Fixed
+
+- Fixed additional GUI interaction edge cases.
+- Fixed protection-management actions that could behave inconsistently after persistence failures.
+- Fixed more command paths involving explicit protection IDs.
+- Fixed additional edge cases around protected interactions.
+- Improved handling of fake players and automated interactions.
+
+### Notes
+
+- This beta focused on polishing the systems introduced in earlier betas and reducing edge-case bypasses.
+
+---
+
+## LederProtections v1.0.0-beta.3
+
+Production-hardening beta for Minecraft 1.21.x servers.
+
+### Compatibility
+
+- Spigot 1.21.x
+- Paper 1.21.x
+- Purpur 1.21.x
+- Pufferfish 1.21.x
+
+Paper remains recommended for production servers.
+
+### Added
+
+- Added `/lep admin`, a dedicated administrative protection browser.
+- Added `lederprotections.admin.protections` permission for viewing all server protections through the admin GUI.
+- Added clearer compatibility diagnostics.
+- Added `.gitattributes` line-ending normalization for cleaner Git diffs.
+
+### Changed
+
+- `/p` is now a personal player protection menu, even for administrators.
+- Administrators no longer automatically see every server protection in `/p`.
+- Global protection browsing is now separated into `/lep admin`.
+- Improved command permission routing so `/lep info`, `/lep status` and `/lep version` can use `lederprotections.info` without granting normal player management access.
+- Improved optional protection ID handling for commands such as rename, transfer, member, co-owner, block and debug helpers.
+- Improved persistence handling so commands and GUIs do not report success if protection saving fails.
+
+### Fixed
+
+- Fixed PvP-denied interactions applying knockback in protected areas.
+- Reduced spam from repeated PvP-denied messages.
+- Prevented shop purchases when the player inventory is full.
+- Prevented purchased protection stones from being dropped on the ground when inventory space is unavailable.
+- Hardened economy transactions for shop purchases, upgrades and teleport costs.
+- Hardened protection update persistence after rename, transfer, member changes, blocked-player changes, rule changes, debug changes and GUI changes.
+- Improved safe handling of invalid explicit protection IDs to avoid accidentally falling back to the current protection.
+
+---
+
+## LederProtections v1.0.0-beta.2
+
+Spigot compatibility and GUI hardening beta.
+
+### Compatibility
+
+- Migrated the public build to a Bukkit/Spigot-compatible base.
+- Removed the runtime requirement for Paper Adventure components from GUI, item and message layers.
+- Verified compatibility on Minecraft 1.21.x with Spigot, Paper, Purpur and Pufferfish.
+- Paper remains recommended for production servers.
+
+### Security and hardening
+
+- Hardened plugin GUIs against shift-click, number-key swaps, double-click, drag, drop and offhand swap interactions.
+- Added extra inventory synchronization for Spigot ghost-item behavior when players close GUIs immediately after blocked clicks.
+- Centralized GUI item creation and GUI context parsing to reduce duplicated logic and translation-sensitive comparisons.
+
+### Support tools
+
+- Added `/lep info`, `/lep status` and `/lep version` for quick runtime diagnostics.
+- Added platform diagnostics for Spigot/Paper/Purpur/Pufferfish-like servers and Adventure runtime availability.
+- Added a dedicated `lederprotections.info` permission for runtime information access.
+
+---
+
+## LederProtections v1.0.0-beta.1
+
+Initial public beta.
+
+### Added
+
+- Added WorldGuard-backed protection stones.
+- Added configurable protection stone types.
+- Added protection creation by placing configured stones.
+- Added protection removal behavior when breaking protection stones.
+- Added owner-based protection management.
+- Added role-based protection access with visitor, member, co-owner and owner contexts.
+- Added custom internal rule checks for protected actions.
+- Added GUI-based protection management.
+- Added member management.
+- Added Vault economy support.
+- Added protection upgrades.
+- Added protection border preview support.
+- Added PlaceholderAPI support.
+- Added audit and backup foundations.
+
+### Notes
+
+- This was the first public beta foundation for LederProtections.

@@ -1,157 +1,319 @@
 # PlaceholderAPI
 
-LederProtections includes an internal **PlaceholderAPI** expansion.
+This page explains how **PlaceholderAPI** support works in **LederProtections**.
 
-PlaceholderAPI is optional.  
-If it is not installed, LederProtections will still work normally.
+LederProtections includes an internal PlaceholderAPI expansion that can expose plugin and player protection data to other plugins.
 
 ---
 
-## Expansion Identifier
+## Requirement
 
-All placeholders use:
+PlaceholderAPI is optional.
+
+You only need PlaceholderAPI if you want to use LederProtections placeholders in other plugins.
+
+Examples of plugins that may use placeholders:
+
+- scoreboard plugins;
+- tab list plugins;
+- chat plugins;
+- menu plugins;
+- hologram plugins;
+- information displays.
+
+---
+
+## Installation
+
+To use LederProtections placeholders:
+
+1. Install PlaceholderAPI.
+2. Install LederProtections.
+3. Start or restart the server.
+4. Check the console for the expansion registration message.
+5. Use LederProtections placeholders in compatible plugins.
+
+---
+
+## Expansion Type
+
+LederProtections uses an internal expansion.
+
+This means you do not need to manually download a separate expansion from PlaceholderAPI eCloud.
+
+When PlaceholderAPI is installed, LederProtections should register its expansion automatically.
+
+---
+
+## Startup Message
+
+When PlaceholderAPI is installed and detected, the console may show a message similar to:
 
 ```text
-%lederprotections_<placeholder>%
+[LederProtections] PlaceholderAPI connected: expansion %lederprotections_*% registered successfully.
+```
+
+If PlaceholderAPI is not installed, LederProtections can still run normally, but placeholders will not be available.
+
+---
+
+## Placeholder Format
+
+LederProtections placeholders use this format:
+
+```text
+%lederprotections_placeholder_name%
+```
+
+Example:
+
+```text
+%lederprotections_version%
 ```
 
 ---
 
-## General Placeholders
+## Common Placeholders
+
+Example placeholders:
 
 | Placeholder | Description |
 |---|---|
-| `%lederprotections_version%` | Plugin version |
-| `%lederprotections_protections_total%` | Total loaded protections |
-| `%lederprotections_total%` | Alias for total protections |
-| `%lederprotections_types_total%` | Total loaded stone types |
-| `%lederprotections_vault_available%` | Whether Vault is available |
-| `%lederprotections_economy_available%` | Whether economy is available |
-| `%lederprotections_worldguard_available%` | Whether WorldGuard is available |
-| `%lederprotections_placeholderapi_available%` | Whether PlaceholderAPI is available |
+| `%lederprotections_version%` | Shows the installed LederProtections version. |
+| `%lederprotections_player_protections_total%` | Shows the player's total number of protections. |
+| `%lederprotections_current_id%` | Shows the current protection ID if the player is in one. |
+| `%lederprotections_current_owner%` | Shows the owner of the current protection. |
+| `%lederprotections_current_role%` | Shows the player's role in the current protection. |
+
+Available placeholders may depend on the installed LederProtections version.
 
 ---
 
-## Player Placeholders
-
-| Placeholder | Description |
-|---|---|
-| `%lederprotections_player_uuid%` | Player UUID |
-| `%lederprotections_player_name%` | Player name |
-| `%lederprotections_player_protections_total%` | Player protection count |
-| `%lederprotections_player_total%` | Alias for player protection count |
-| `%lederprotections_player_protections_limit%` | Player global protection limit |
-| `%lederprotections_player_limit%` | Alias for global limit |
-| `%lederprotections_player_protections_remaining%` | Remaining protections |
-| `%lederprotections_player_remaining%` | Alias for remaining protections |
-| `%lederprotections_player_protections_remaining_formatted%` | Formatted remaining protections |
-| `%lederprotections_player_remaining_formatted%` | Alias |
-| `%lederprotections_player_is_inside_protection%` | Whether the player is inside a protection |
-| `%lederprotections_inside_protection%` | Alias |
-
----
-
-## Type Placeholders
-
-Replace `<type>` with a stone type ID, such as `4`, `8`, `16`, `32`, or `64`.
-
-| Placeholder | Description |
-|---|---|
-| `%lederprotections_player_type_<type>_count%` | Player protections of that type |
-| `%lederprotections_player_type_<type>_total%` | Alias |
-| `%lederprotections_player_type_<type>_limit%` | Limit for that type |
-| `%lederprotections_player_type_<type>_remaining%` | Remaining protections for that type |
-| `%lederprotections_player_type_<type>_remaining_formatted%` | Formatted remaining amount |
-
-Examples:
+## Version Placeholder
 
 ```text
-%lederprotections_player_type_4_count%
-%lederprotections_player_type_8_limit%
-%lederprotections_player_type_16_remaining%
+%lederprotections_version%
+```
+
+Shows the installed LederProtections version.
+
+Example output:
+
+```text
+1.0.0
+```
+
+Useful for:
+
+- admin scoreboards;
+- debug menus;
+- server status displays.
+
+---
+
+## Player Protection Count
+
+```text
+%lederprotections_player_protections_total%
+```
+
+Shows how many protections the player has.
+
+Example output:
+
+```text
+3
+```
+
+Useful for:
+
+- player menus;
+- rank displays;
+- server dashboards;
+- protection limit information.
+
+---
+
+## Current Protection ID
+
+```text
+%lederprotections_current_id%
+```
+
+Shows the ID of the protection where the player is currently located.
+
+If the player is not inside a protection, the placeholder may return an empty value, default value or configured fallback.
+
+This is useful for debugging and admin displays.
+
+---
+
+## Current Protection Owner
+
+```text
+%lederprotections_current_owner%
+```
+
+Shows the owner of the protection where the player is currently located.
+
+Example output:
+
+```text
+Alexisleder
+```
+
+Useful for:
+
+- region info displays;
+- admin tools;
+- protection status menus.
+
+---
+
+## Current Protection Role
+
+```text
+%lederprotections_current_role%
+```
+
+Shows the player's role in the current protection.
+
+Possible role values may include:
+
+| Role | Meaning |
+|---|---|
+| Owner | The player owns the protection. |
+| Co-owner | The player is a co-owner. |
+| Member | The player is a member. |
+| Visitor | The player has no special access. |
+| Blocked | The player is blocked from the protection. |
+
+The exact output may depend on language and formatting configuration.
+
+---
+
+## Example Usage in a Scoreboard
+
+Example scoreboard lines:
+
+```text
+Protection: %lederprotections_current_id%
+Owner: %lederprotections_current_owner%
+Role: %lederprotections_current_role%
+Total: %lederprotections_player_protections_total%
+Plugin: %lederprotections_version%
 ```
 
 ---
 
-## Current Protection Placeholders
+## Example Usage in a Menu Plugin
 
-These work when the player is standing inside a protection.
-
-| Placeholder | Description |
-|---|---|
-| `%lederprotections_current_id%` | Current protection ID |
-| `%lederprotections_current_name%` | Current protection name |
-| `%lederprotections_current_display_name%` | Current protection display name |
-| `%lederprotections_current_type%` | Current type |
-| `%lederprotections_current_type_id%` | Current type ID |
-| `%lederprotections_current_owner%` | Owner name |
-| `%lederprotections_current_owner_uuid%` | Owner UUID |
-| `%lederprotections_current_role%` | Player role |
-| `%lederprotections_current_world%` | World name |
-| `%lederprotections_current_members%` | Member count |
-| `%lederprotections_current_coowners%` | Co-owner count |
-| `%lederprotections_current_blocked%` | Blocked player count |
-| `%lederprotections_current_stone_x%` | Stone X |
-| `%lederprotections_current_stone_y%` | Stone Y |
-| `%lederprotections_current_stone_z%` | Stone Z |
-| `%lederprotections_current_min_x%` | Minimum X |
-| `%lederprotections_current_min_y%` | Minimum Y |
-| `%lederprotections_current_min_z%` | Minimum Z |
-| `%lederprotections_current_max_x%` | Maximum X |
-| `%lederprotections_current_max_y%` | Maximum Y |
-| `%lederprotections_current_max_z%` | Maximum Z |
-| `%lederprotections_current_size_x%` | Size X |
-| `%lederprotections_current_size_y%` | Size Y |
-| `%lederprotections_current_size_z%` | Size Z |
-
----
-
-## Current Role Values
-
-`%lederprotections_current_role%` can return:
+Example menu lore:
 
 ```text
-owner
-coowner
-member
-visitor
-blocked
-admin
-none
+Current protection: %lederprotections_current_id%
+Owner: %lederprotections_current_owner%
+Your role: %lederprotections_current_role%
+Your protections: %lederprotections_player_protections_total%
 ```
 
 ---
 
 ## Testing Placeholders
 
-Use PlaceholderAPI:
+You can test placeholders using PlaceholderAPI commands if available on your server.
+
+Common PlaceholderAPI command:
 
 ```text
 /papi parse me %lederprotections_version%
-/papi parse me %lederprotections_player_protections_total%
-/papi parse me %lederprotections_current_id%
 ```
 
-For current protection placeholders, stand inside a protection first.
+Example:
+
+```text
+/papi parse me %lederprotections_current_role%
+```
+
+If the placeholder works, PlaceholderAPI should return the parsed value.
 
 ---
 
-## Configuration
+## Troubleshooting
 
-PlaceholderAPI support can be configured in:
+### PlaceholderAPI is installed but placeholders do not work
 
-```yaml
-compatibility:
-  hooks:
-    placeholderapi:
-      enabled: true
-      register-expansion: true
-```
+Check that:
+
+- PlaceholderAPI is installed correctly;
+- the server was restarted after installing PlaceholderAPI;
+- LederProtections loaded successfully;
+- the console shows the expansion registration message;
+- the placeholder is typed correctly.
 
 ---
 
-## Notes
+### Placeholder returns the original text
 
-The expansion is internal.
+Example:
 
-You do not need to download it from the PlaceholderAPI cloud.
+```text
+%lederprotections_version%
+```
+
+If the placeholder returns exactly like that, PlaceholderAPI may not be parsing it.
+
+Check that:
+
+- the plugin using the placeholder supports PlaceholderAPI;
+- PlaceholderAPI is installed;
+- LederProtections registered its expansion;
+- the placeholder syntax is correct.
+
+---
+
+### Current protection placeholders are empty
+
+Current protection placeholders depend on player location.
+
+Check that:
+
+- the player is inside a LederProtections protection;
+- the protection exists;
+- the protection index is loaded;
+- `/lep check` reports no problems.
+
+---
+
+### Player count placeholder is wrong
+
+Check that:
+
+- the player owns protections;
+- the data saved correctly;
+- the player is using the correct account/UUID;
+- `/p` shows the expected protections;
+- `/lep check` reports no problems.
+
+---
+
+## Best Practices
+
+Recommended practices:
+
+- Use simple placeholders for public displays.
+- Use current-protection placeholders only where player location matters.
+- Avoid overloading scoreboards with too many dynamic placeholders.
+- Test placeholders after plugin updates.
+- Use `/lep check` if protection data looks incorrect.
+- Use `/lep version` to confirm the installed plugin version.
+
+---
+
+## Recommended Next Pages
+
+- [[Dependencies]]
+- [[Commands]]
+- [[Configuration]]
+- [[Diagnostics]]
+- [[Update Checker]]

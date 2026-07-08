@@ -1,18 +1,19 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Permissions</h1><p>This page lists the main permissions used by <strong>LederProtections</strong>.</p><p>Permissions can be managed with any compatible permissions plugin, such as LuckPerms.</p><hr><h2>Permission Overview</h2>
-Permission | Default | Description
--- | -- | --
-lederprotections.use | true | Allows access to basic LederProtections features.
-lederprotections.shop | true | Allows opening and using the protection shop.
-lederprotections.border | true | Allows showing visual protection borders.
-lederprotections.sethome | true | Allows setting protection teleport points when allowed.
-lederprotections.upgrade | true | Allows upgrading owned protections.
-lederprotections.info | op | Allows viewing runtime information.
-lederprotections.update | op | Allows receiving update notifications.
-lederprotections.admin | op | Grants administrative LederProtections access.
-lederprotections.admin.protections | op | Allows opening the admin protection browser.
-lederprotections.bypass.rules | op | Allows bypassing the internal protection rule engine.
+
+| Permission | Default | Description |
+| -- | -- | -- |
+| lederprotections.use | true | Allows access to basic LederProtections features. |
+| lederprotections.shop | true | Allows opening and using the protection shop. |
+| lederprotections.border | true | Allows showing visual protection borders. |
+| lederprotections.sethome | true | Allows setting protection teleport points when allowed. |
+| lederprotections.upgrade | true | Allows upgrading owned protections. |
+| lederprotections.info | op | Allows viewing runtime information. |
+| lederprotections.update | op | Allows receiving update notifications. |
+| lederprotections.admin | op | Grants administrative LederProtections access. |
+| lederprotections.admin.protections | op | Allows opening the admin protection browser. |
+| lederprotections.bypass.rules | op | Allows bypassing the internal protection rule engine. | 
 
 <p>These are useful if you want different limits depending on protection size.</p><p>Example use case:</p><pre><code class="language-text">Default players:
 - can own several small protections

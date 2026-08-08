@@ -1,3 +1,5 @@
+Outdated Wiki, 1.2.0
+
 # LederProtections Wiki
 
 Welcome to the **LederProtections** Wiki.

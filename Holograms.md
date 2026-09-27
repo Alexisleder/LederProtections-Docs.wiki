@@ -76,10 +76,11 @@ and `&o` (italic) is also supported.
 
 When PlaceholderAPI is installed and enabled in LederProtections' compatibility
 settings, hologram lines can also contain tokens such as `%player_name%`,
-`%vault_prefix%` or `%lederprotections_version%`. To preserve existing behavior,
-PlaceholderAPI tokens use the protection owner's context; use native `{user}`
-for the viewer's name. Player-only PAPI placeholders may not resolve while the
-owner is offline. Tokens from unavailable expansions may remain unchanged.
+`%vault_prefix%` or `%lederprotections_version%`. When a line includes `{user}`
+or a PlaceholderAPI token, nearby viewers receive private displays and PAPI
+uses that viewer's context. PAPI values refresh when the player changes block
+or the configuration is reloaded, not every tick. Tokens from unavailable
+expansions may remain unchanged.
 
 Personal displays are created lazily only for viewers within `view-distance`.
 The service checks proximity when a player crosses a block, joins, respawns or

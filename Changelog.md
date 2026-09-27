@@ -20,8 +20,8 @@ GUI, hologram and metrics refinement release.
   the protection owner. Holograms containing `{user}` use private per-viewer
   displays, created only nearby and cleaned up on exit/quit without tick scans.
 - Documented all native hologram variables in `config.yml`, legacy `&`
-  color/format codes, and optional PlaceholderAPI tokens (still evaluated in
-  the protection owner's context for compatibility).
+  color/format codes, and optional PlaceholderAPI tokens evaluated in the
+  current viewer's context for private displays.
 - Upgrade note: change `{user}` to `{owner}` in any existing custom line that
   used it for the protection owner. Custom lines are preserved automatically.
 

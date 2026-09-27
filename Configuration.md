@@ -94,9 +94,9 @@ The bundled `config.yml` documents the full native variable list above
 for example `&bCasa`.
 
 With PlaceholderAPI enabled, `%expansion_placeholder%` tokens are expanded
-using the protection owner's context. Native `{user}` is rendered per viewer;
-only nearby viewers receive a private text display, updated on movement/join
-events rather than a repeating scan. See [[Holograms]].
+using the viewer's context in nearby private displays. Native `{user}` also
+activates per-viewer rendering. Values refresh on block movement or reload,
+without a repeating scan. See [[Holograms]].
 
 If a pre-existing custom line used `{user}` for the owner, replace it with
 `{owner}`. Custom `holograms.lines` are preserved and are not rewritten.

@@ -19,10 +19,13 @@ Paper is recommended when a stable build exists. Folia is not currently supporte
 1. Stop the server.
 2. Confirm the Java version with `java -version`.
 3. Install matching Bukkit builds of WorldEdit and WorldGuard.
-4. Place `LederProtections-1.4.0.jar` in the server's `plugins` directory.
+4. Place `LederProtections-1.4.1.jar` in the server's `plugins` directory.
 5. Optionally install Vault, an economy plugin, and PlaceholderAPI.
 6. Start the server and check the console for dependency or configuration errors.
 7. Run `/lep version`, `/lep info`, `/lep hooks`, and `/lep check`.
+
+The release jar includes the bStats library; no separate bStats plugin jar is
+needed. Metrics are opt-out through the shared `plugins/bStats/config.yml`.
 
 Do not use `/reload`. Restart the server after installing, removing, or replacing plugin jars.
 

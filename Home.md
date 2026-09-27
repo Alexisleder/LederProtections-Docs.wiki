@@ -9,7 +9,7 @@ anti-exploit checks.
 
 | Component | Version |
 |---|---|
-| LederProtections | `1.4.0` |
+| LederProtections | `1.4.1` |
 | Public API contract | `1.0` |
 | Public Maven artifact | `com.alexisleder:lederprotections-api:1.0.0` |
 
@@ -30,6 +30,8 @@ recommended when a stable build exists. Folia is not currently supported.
 - Internal persistent PlaceholderAPI expansion with complete player, region,
   public-directory and hologram metadata.
 - Versioned public Java API for integrations such as sell wands and addons.
+- Refined GUI icons, optional category skin heads and cleaner protection holograms.
+- bStats charts for aggregated adoption and compatibility metrics (plugin ID `34348`).
 - Migration, export/import, diagnostics, repairs, audit logs and safe backups.
 
 ## Requirements
@@ -72,6 +74,18 @@ The API exposes immutable snapshots, access roles, safe-location searches,
 lifecycle events, command extensions and silent action checks such as
 `canOpenContainer`. This lets a sell-wand plugin deny a sale before it reads or
 removes protected inventory contents.
+
+The public contract remains API `1.0` in the separate
+[LederAPI repository](https://github.com/Alexisleder/LederAPI);
+LederProtections `1.4.1` does not change that contract.
+
+## Metrics and privacy
+
+The plugin embeds bStats and adds no custom charts or player/protection data.
+The bStats library sends its standard technical metrics with a pseudonymous
+server identifier. Server owners can disable bStats globally in
+`plugins/bStats/config.yml` by setting `enabled: false`. See [[Dependencies]]
+for details.
 
 LederProtections cannot automatically control every third-party plugin: that
 plugin must call the public API before performing its protected action.

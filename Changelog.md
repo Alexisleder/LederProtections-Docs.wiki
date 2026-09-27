@@ -1,5 +1,39 @@
 # Changelog
 
+## LederProtections 1.4.1
+
+GUI, hologram and metrics refinement release.
+
+### Visual improvements
+
+- Replaced repeated icons in the main protection menu with clearer, distinct
+  materials.
+- Added configurable custom Minecraft skin heads for each public directory
+  category. Built-in category textures are provided; a material icon remains
+  the fallback.
+- Removed the default rectangular background behind protection holograms while
+  retaining text shadow for readability.
+- Shortened the default hologram to show the protection's name, owner
+  (`{user}`), world and stone coordinates more discreetly; the generic heading
+  and click prompt are removed. Custom `holograms.lines` remain supported.
+- Documented all native hologram variables in `config.yml`, added `{name}` and
+  `{user}` aliases, legacy `&` color/format codes, and optional PlaceholderAPI
+  token expansion in the protection owner's context.
+
+### Metrics
+
+- Integrated bStats plugin ID `34348` for aggregated server and compatibility
+  charts. LederProtections does not add custom player or protection metrics.
+- Relocated bStats classes inside the plugin JAR to prevent dependency
+  conflicts. Server owners can opt out globally through
+  `plugins/bStats/config.yml`.
+
+### Compatibility
+
+- Continues to compile against the supported Spigot API matrix and uses Bukkit
+  player-profile and `TextDisplay` APIs.
+- No additional server plugin is required for metrics or category heads.
+
 ## LederProtections 1.4.0
 
 Public protection profiles, a player-facing warp directory, Bukkit-native holograms, environmental policies, broader PlaceholderAPI coverage, and a standalone public API.

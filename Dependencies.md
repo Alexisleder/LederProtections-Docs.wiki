@@ -38,6 +38,11 @@ These are compile-verification points, not a requirement to use an old dependenc
 
 Detection by `/lep hooks` does not mean every optional plugin has an active behavioral integration.
 
+The bStats metrics library is bundled in LederProtections; it is not a separate
+server plugin dependency. Metrics can be disabled globally in
+`plugins/bStats/config.yml` with
+`enabled: false`. LederProtections adds no custom player or protection data.
+
 ## Troubleshooting
 
 If LederProtections does not load:

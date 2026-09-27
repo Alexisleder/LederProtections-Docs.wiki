@@ -2,6 +2,10 @@
 
 LederProtections exposes public API contract `1.0` for addons such as LederFly and sell-wand integrations. The public contract lives in the separate `LederAPI` repository; the private LederProtections project contains only its implementation. Consumers must keep the API out of their own jar and isolate optional integration code so their plugin can still load when LederProtections is absent.
 
+The current LederProtections release is `1.4.1`; it does not change the API
+contract or artifact version. Find the source and build instructions in the
+[LederAPI repository](https://github.com/Alexisleder/LederAPI).
+
 ## Compile-only artifact
 
 The `lederprotections-api` module publishes these coordinates:

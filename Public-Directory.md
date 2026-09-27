@@ -30,3 +30,21 @@ searches; it never creates a safe platform by modifying blocks.
 Administrators can feature or hide entries. Search, categories, favorites, visit
 counters, page size, icons and player publication limits are configurable under
 `public-protections` in `config.yml`.
+
+## Category icons and skin heads
+
+Each category can use a custom head texture from `textures.minecraft.net`:
+
+```yml
+public-protections:
+  categories:
+    builds:
+      material: "BRICKS"
+      head-texture: "<64-character-texture-hash>"
+```
+
+Use only the 64-character hash portion of the skin URL, not the full URL or a
+Base64 profile value. Set `head-texture: ""` to use the configured material.
+Invalid hashes safely fall back to the material icon. LederProtections does not
+query a head catalogue at runtime. Browse textures at
+[Minecraft-Heads](https://minecraft-heads.com/custom-heads).

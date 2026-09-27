@@ -66,9 +66,9 @@ holograms:
   view-distance: 32
   line-width: 240
   lines:
-    - "&6&lPROTECTION"
-    - "&fOwner: &e{owner}"
-    - "&fID: &7{id}"
+    - "&b{title}"
+    - "&7Dueño: &f{user}"
+    - "&8{x}, {y}, {z} &7• &8{world}"
 ```
 
 - `enabled` is the global switch.
@@ -78,6 +78,35 @@ holograms:
 - Height, view distance and line width are validated to safe ranges.
 
 See [[Holograms]] for variables and behavior.
+
+The default background panel is disabled while text shadow remains enabled.
+Existing custom `holograms.lines` values are preserved by the safe config
+updater.
+
+The bundled `config.yml` documents the full native variable list above
+`holograms.lines`. It includes `{title}`/`{name}`, `{user}`/`{owner}`, `{id}`,
+`{type}`/`{type_id}`, `{world}`, `{x}`/`{y}`/`{z}`, `{stone_x}`/`{stone_y}`/
+`{stone_z}`, `{size_x}`/`{size_y}`/`{size_z}`, `{description}`, `{visibility}`,
+`{category}` and `{visits}`. Hologram lines support legacy color/format codes,
+for example `&bCasa`.
+
+With PlaceholderAPI enabled, `%expansion_placeholder%` tokens are expanded
+using the protection owner's context. A hologram is shared; it cannot render a
+different player-specific value to each viewer. See [[Holograms]].
+
+## Category head textures
+
+Set `public-protections.categories.<id>.head-texture` to a 64-character
+`textures.minecraft.net` hash. Invalid/blank values use the category's
+configured `material`. This does not require an external plugin or runtime
+catalogue request; see [[Public Directory]].
+
+## Metrics
+
+LederProtections embeds bStats (plugin ID `34348`) for aggregate technical
+statistics. No custom player or protection metrics are added. To opt out, set
+`enabled: false` in the shared `plugins/bStats/config.yml`; this disables bStats
+for all plugins on that server.
 
 ## Recommended workflow
 

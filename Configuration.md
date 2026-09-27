@@ -66,9 +66,11 @@ holograms:
   view-distance: 32
   line-width: 240
   lines:
-    - "&b{title}"
-    - "&7Dueño: &f{user}"
+    - "&bBienvenido a {title}"
+    - "&7Dueño: &f{owner}"
     - "&8{x}, {y}, {z} &7• &8{world}"
+    - "&7{description}"
+    - "&7Bienvenid@ {user}"
 ```
 
 - `enabled` is the global switch.
@@ -84,15 +86,20 @@ Existing custom `holograms.lines` values are preserved by the safe config
 updater.
 
 The bundled `config.yml` documents the full native variable list above
-`holograms.lines`. It includes `{title}`/`{name}`, `{user}`/`{owner}`, `{id}`,
+`holograms.lines`. It includes `{title}`/`{name}`, `{owner}` (protection owner),
+`{user}` (player viewing the hologram), `{id}`,
 `{type}`/`{type_id}`, `{world}`, `{x}`/`{y}`/`{z}`, `{stone_x}`/`{stone_y}`/
 `{stone_z}`, `{size_x}`/`{size_y}`/`{size_z}`, `{description}`, `{visibility}`,
 `{category}` and `{visits}`. Hologram lines support legacy color/format codes,
 for example `&bCasa`.
 
 With PlaceholderAPI enabled, `%expansion_placeholder%` tokens are expanded
-using the protection owner's context. A hologram is shared; it cannot render a
-different player-specific value to each viewer. See [[Holograms]].
+using the protection owner's context. Native `{user}` is rendered per viewer;
+only nearby viewers receive a private text display, updated on movement/join
+events rather than a repeating scan. See [[Holograms]].
+
+If a pre-existing custom line used `{user}` for the owner, replace it with
+`{owner}`. Custom `holograms.lines` are preserved and are not rewritten.
 
 ## Category head textures
 

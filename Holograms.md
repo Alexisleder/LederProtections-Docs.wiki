@@ -28,17 +28,19 @@ protection's public settings.
 | `line-width` | Text wrapping width used by `TextDisplay`. |
 | `lines` | Ordered text lines; colors use `&` codes. |
 
-The 1.4.1 defaults are a subtle three-line display with the protection name,
-owner, stone coordinates and world. The default `TextDisplay`
+The defaults show a welcome, protection name, owner, description, stone
+coordinates, world and the current viewer's name. The default `TextDisplay`
 background panel is disabled; text shadow remains enabled. This leaves the text
 readable without a large translucent rectangle behind it.
 
 ```yml
 holograms:
   lines:
-    - "&b{title}"
-    - "&7Owner: &f{user}"
+    - "&bBienvenido a {title}"
+    - "&7Dueño: &f{owner}"
     - "&8{x}, {y}, {z} &7• &8{world}"
+    - "&7{description}"
+    - "&7Bienvenid@ {user}"
 ```
 
 The loader accepts at most 12 lines and 256 characters per line.
@@ -50,7 +52,8 @@ The loader accepts at most 12 lines and 256 characters per line.
 | Variable | Value |
 |---|---|
 | `{title}`, `{name}` | Protection display name. |
-| `{user}`, `{owner}` | Protection owner name. |
+| `{owner}` | Protection owner name. |
+| `{user}` | Name of the player viewing the hologram. When used, nearby players receive separate private `TextDisplay` entities. |
 | `{id}` | Persistent protection ID. |
 | `{type}`, `{type_id}` | Protection-stone type ID. |
 | `{world}` | Name of the world containing the stone. |
@@ -73,11 +76,19 @@ and `&o` (italic) is also supported.
 
 When PlaceholderAPI is installed and enabled in LederProtections' compatibility
 settings, hologram lines can also contain tokens such as `%player_name%`,
-`%vault_prefix%` or `%lederprotections_version%`. Because a `TextDisplay` is
-shared by all viewers, these are evaluated once using the protection owner's
-context—not separately for each viewer. Player-only placeholders may not
-resolve while the owner is offline. Tokens from unavailable expansions may
-remain unchanged.
+`%vault_prefix%` or `%lederprotections_version%`. To preserve existing behavior,
+PlaceholderAPI tokens use the protection owner's context; use native `{user}`
+for the viewer's name. Player-only PAPI placeholders may not resolve while the
+owner is offline. Tokens from unavailable expansions may remain unchanged.
+
+Personal displays are created lazily only for viewers within `view-distance`.
+The service checks proximity when a player crosses a block, joins, respawns or
+a nearby chunk loads; it does not run a repeating scan or force-load chunks.
+Displays are removed when a viewer leaves range or disconnects.
+
+Upgrade note: if an existing custom hologram used `{user}` to display the
+protection owner, change it to `{owner}`. Custom lines are preserved by the
+configuration updater, so they are not rewritten automatically.
 
 ## Troubleshooting
 

@@ -13,12 +13,17 @@ GUI, hologram and metrics refinement release.
   the fallback.
 - Removed the default rectangular background behind protection holograms while
   retaining text shadow for readability.
-- Shortened the default hologram to show the protection's name, owner
-  (`{user}`), world and stone coordinates more discreetly; the generic heading
-  and click prompt are removed. Custom `holograms.lines` remain supported.
-- Documented all native hologram variables in `config.yml`, added `{name}` and
-  `{user}` aliases, legacy `&` color/format codes, and optional PlaceholderAPI
-  token expansion in the protection owner's context.
+- Changed the default hologram to welcome the viewer and show the protection's
+  name, owner (`{owner}`), description, world and stone coordinates; the generic
+  heading and click prompt are removed. Custom `holograms.lines` remain supported.
+- `{user}` now identifies the player viewing the hologram; `{owner}` identifies
+  the protection owner. Holograms containing `{user}` use private per-viewer
+  displays, created only nearby and cleaned up on exit/quit without tick scans.
+- Documented all native hologram variables in `config.yml`, legacy `&`
+  color/format codes, and optional PlaceholderAPI tokens (still evaluated in
+  the protection owner's context for compatibility).
+- Upgrade note: change `{user}` to `{owner}` in any existing custom line that
+  used it for the protection owner. Custom lines are preserved automatically.
 
 ### Metrics
 

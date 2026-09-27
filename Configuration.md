@@ -56,6 +56,27 @@ same section controls text limits, allowed icons, categories, search, favorites,
 visit counters, teleport warmup/cooldown and welcome-message cooldowns. See
 [[Public Directory]].
 
+## Environment policies
+
+The default environment policies are denied inside protections. Individual
+protections can inherit these defaults or override them from the Environment
+GUI. Boundary protection still prevents fire and explosions from crossing
+between a protection and the outside, or between different protections.
+
+```yml
+environment:
+  enabled: true
+  defaults:
+    hostile-spawning: "deny"
+    tnt-explosions: "deny"
+    creeper-explosions: "deny"
+    other-explosions: "deny"
+    fire-spread: "deny"
+```
+
+`enabled: false` disables these internal flag decisions but does not disable
+the separate protection-boundary barriers. See [[Rules System]].
+
 ## Holograms
 
 ```yml
@@ -66,11 +87,10 @@ holograms:
   view-distance: 32
   line-width: 240
   lines:
-    - "&bBienvenido a {title}"
+    - "&bBienvenid@ a {title}"
     - "&7Dueño: &f{owner}"
-    - "&8{x}, {y}, {z} &7• &8{world}"
+    - "&8{x}, {y}, {z}"
     - "&7{description}"
-    - "&7Bienvenid@ {user}"
 ```
 
 - `enabled` is the global switch.
@@ -93,10 +113,11 @@ The bundled `config.yml` documents the full native variable list above
 `{category}` and `{visits}`. Hologram lines support legacy color/format codes,
 for example `&bCasa`.
 
-With PlaceholderAPI enabled, `%expansion_placeholder%` tokens are expanded
-using the viewer's context in nearby private displays. Native `{user}` also
-activates per-viewer rendering. Values refresh on block movement or reload,
-without a repeating scan. See [[Holograms]].
+The default lines above do not include `{user}` or PAPI tokens, so they use one
+shared display per protection. With PlaceholderAPI enabled, a line containing
+`%expansion_placeholder%` or native `{user}` activates private per-viewer
+rendering. PAPI values then use the viewer's context and refresh on movement or
+reload, without a repeating scan. See [[Holograms]].
 
 If a pre-existing custom line used `{user}` for the owner, replace it with
 `{owner}`. Custom `holograms.lines` are preserved and are not rewritten.

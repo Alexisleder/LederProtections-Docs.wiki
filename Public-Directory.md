@@ -33,7 +33,9 @@ counters, page size, icons and player publication limits are configurable under
 
 ## Category icons and skin heads
 
-Each category can use a custom head texture from `textures.minecraft.net`:
+The bundled configuration includes a curated head texture for each built-in
+category. Each category can use a custom head texture from
+`textures.minecraft.net`:
 
 ```yml
 public-protections:

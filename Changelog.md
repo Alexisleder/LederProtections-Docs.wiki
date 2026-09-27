@@ -13,8 +13,8 @@ GUI, hologram and metrics refinement release.
   the fallback.
 - Removed the default rectangular background behind protection holograms while
   retaining text shadow for readability.
-- Changed the default hologram to welcome the viewer and show the protection's
-  name, owner (`{owner}`), description, world and stone coordinates; the generic
+- Changed the default hologram to welcome visitors to the protection and show
+  its owner (`{owner}`), coordinates and public description; the generic
   heading and click prompt are removed. Custom `holograms.lines` remain supported.
 - `{user}` now identifies the player viewing the hologram; `{owner}` identifies
   the protection owner. Holograms containing `{user}` use private per-viewer

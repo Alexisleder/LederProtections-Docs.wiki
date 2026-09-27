@@ -1,21 +1,79 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Installation</h1><p>This page explains how to install <strong>LederProtections</strong> on your Minecraft server.</p><hr><h2>Requirements</h2><p>Before installing LederProtections, make sure your server meets these requirements:</p>
-Requirement | Version / Status
--- | --
-Minecraft | 1.21.x
-Java | Java 21
-Server software | Spigot, Paper, Purpur or Pufferfish
-WorldEdit | Required
-WorldGuard | Required
+# Installation
 
-<p>After editing configuration files, restart the server or use the reload command if available and permitted.</p><hr><h3>7. Give permissions</h3><p>Players need permissions to use LederProtections commands and features.</p><p>Administrators also need admin permissions for management tools.</p><p>Recommended next page:</p><pre><code class="language-text">Permissions
-</code></pre><hr><h2>Basic Test</h2><p>After installation, join the server and run:</p><pre><code class="language-text">/lep version
-/lep info
-/lep check
-/p
-</code></pre><p>Expected behavior:</p><ul><li><p><code inline="">/lep version</code> shows the plugin version and update-checker status.</p></li><li><p><code inline="">/lep info</code> shows runtime plugin information.</p></li><li><p><code inline="">/lep check</code> runs protection diagnostics.</p></li><li><p><code inline="">/p</code> opens the player's personal protection menu.</p></li></ul><hr><h2>Testing Protection Stones</h2><p>To test if protection stones work:</p><ol><li><p>Give yourself a protection stone.</p></li><li><p>Place it in the world.</p></li><li><p>Confirm that a protection is created.</p></li><li><p>Open <code inline="">/p</code>.</p></li><li><p>Check that the protection appears in your protection list.</p></li><li><p>Try the border preview with <code inline="">/p border</code>.</p></li></ol><p>Administrators can also use:</p><pre><code class="language-text">/lep admin
-</code></pre><p>to open the administrative protection browser.</p><hr><h2>Updating LederProtections</h2><p>To update LederProtections:</p><ol><li><p>Stop the server.</p></li><li><p>Remove the old LederProtections <code inline="">.jar</code> from the <code inline="">plugins</code> folder.</p></li><li><p>Add the new LederProtections <code inline="">.jar</code>.</p></li><li><p>Start the server.</p></li><li><p>Check the console for startup messages.</p></li><li><p>Run <code inline="">/lep version</code>.</p></li></ol><p>The update checker does not install updates automatically. It only notifies you when a newer version is available.</p><hr><h2>Common Installation Problems</h2><h3>The plugin does not load</h3><p>Check that:</p><ul><li><p>the server is running Java 21;</p></li><li><p>the server is using Minecraft 1.21.x;</p></li><li><p>WorldEdit is installed;</p></li><li><p>WorldGuard is installed;</p></li><li><p>the LederProtections <code inline="">.jar</code> is inside the <code inline="">plugins</code> folder.</p></li></ul><hr><h3>WorldGuard connection failed</h3><p>Make sure:</p><ul><li><p>WorldGuard is installed;</p></li><li><p>WorldEdit is installed;</p></li><li><p>both dependencies are compatible with your Minecraft version;</p></li><li><p>there are no startup errors from WorldGuard or WorldEdit.</p></li></ul><hr><h3>Economy features do not work</h3><p>If shop, upgrades or teleport costs are not working, check that:</p><ul><li><p>Vault is installed;</p></li><li><p>an economy plugin is installed;</p></li><li><p>economy features are enabled in the configuration;</p></li><li><p>the player has the required permissions.</p></li></ul><p>Vault alone does not provide an economy. It connects LederProtections to an economy plugin.</p><hr><h3>Placeholders do not work</h3><p>If placeholders do not work, check that:</p><ul><li><p>PlaceholderAPI is installed;</p></li><li><p>the server was restarted after installing PlaceholderAPI;</p></li><li><p>the placeholder is typed correctly.</p></li></ul><p>Example:</p><pre><code class="language-text">%lederprotections_version%
-</code></pre><hr><h2>Recommended Next Pages</h2><ul><li><p>[[Dependencies]]</p></li><li><p>[[Configuration]]</p></li><li><p>[[Protection Stones]]</p></li><li><p>[[Commands]]</p></li><li><p>[[Permissions]]</p></li></ul></body></html><!--EndFragment-->
-</body>
-</html>
+This page explains how to install LederProtections on a Bukkit-compatible Minecraft server.
+
+## Requirements
+
+| Requirement | Version / status |
+|---|---|
+| Minecraft | `1.21.x` or `26.1`-`26.3` |
+| Java | Java 21 for Minecraft 1.21.x; Java 25 for Minecraft 26.1+ |
+| Server | Spigot, Paper, Purpur, or Pufferfish build compatible with the selected Minecraft version |
+| WorldEdit | Required; use a build matching the server version |
+| WorldGuard | Required; use a build matching the server version |
+
+Paper is recommended when a stable build exists. Folia is not currently supported.
+
+## Install
+
+1. Stop the server.
+2. Confirm the Java version with `java -version`.
+3. Install matching Bukkit builds of WorldEdit and WorldGuard.
+4. Place `LederProtections-1.4.0.jar` in the server's `plugins` directory.
+5. Optionally install Vault, an economy plugin, and PlaceholderAPI.
+6. Start the server and check the console for dependency or configuration errors.
+7. Run `/lep version`, `/lep info`, `/lep hooks`, and `/lep check`.
+
+Do not use `/reload`. Restart the server after installing, removing, or replacing plugin jars.
+
+## Basic test
+
+1. Give yourself a protection stone.
+2. Place it and confirm that the protection and WorldGuard region are created.
+3. Open `/p` and verify the protection appears.
+4. Test the border preview and the rules used by the server.
+5. Publish one temporary test protection and verify `/warps` and its hologram.
+6. Join with a non-administrator account and confirm it receives no unintended access.
+
+## Updating
+
+1. Stop the server and create a tested backup.
+2. Replace the old LederProtections jar.
+3. Keep the existing configuration, language, and protection-data files.
+4. Start the server and allow the backup-aware updater to add missing keys.
+5. Run `/lep version` and `/lep check`.
+6. Repeat the basic test before reopening a production server.
+
+The update checker only reports updates; it never downloads or installs them.
+
+## Common problems
+
+### The plugin does not load
+
+Check that:
+
+- Java matches the Minecraft generation: Java 21 for 1.21.x or Java 25 for 26.1+;
+- WorldEdit and WorldGuard are installed and match the server version;
+- there is only one LederProtections jar;
+- the complete startup error is reviewed before changing configuration.
+
+### WorldGuard connection failed
+
+Install the Bukkit versions of both WorldEdit and WorldGuard. Start the server again and resolve their startup errors first; LederProtections cannot initialize its region backend until both dependencies load correctly.
+
+### Economy features do not work
+
+Vault is only a bridge. Install Vault plus a compatible economy provider, enable the relevant LederProtections options, and verify `/lep hooks`.
+
+### Placeholders do not work
+
+Install PlaceholderAPI, restart the server, verify `/lep hooks`, and check the placeholder name against [[PlaceholderAPI]].
+
+## Next pages
+
+- [[Dependencies]]
+- [[Configuration]]
+- [[Protection Stones]]
+- [[Commands]]
+- [[Permissions]]
+- [[Compatibility]]

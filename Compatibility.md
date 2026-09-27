@@ -1,332 +1,66 @@
 # Compatibility
 
-This page explains compatibility information for **LederProtections**.
+## Supported environment
 
----
-
-## Supported Minecraft Versions
-
-LederProtections v1.0.0 is designed for:
-
-```text
-Minecraft 1.21.x
-```
-
-Older Minecraft versions before 1.21 are not officially supported.
-
----
-
-## Supported Server Software
-
-LederProtections has been tested on:
-
-| Server software | Version | Status |
+| Target | Status | Java |
 |---|---|---|
-| Spigot | 1.21.x | Supported |
-| Paper | 1.21.x | Supported and recommended |
-| Purpur | 1.21.x | Supported |
-| Pufferfish | 1.21.x | Supported |
+| Minecraft 1.21.x | Supported | 21 |
+| Minecraft 26.1-26.3 | Supported API target | 25 |
+| Spigot 1.21.x | Supported; default compile target is API 1.21.1 | 21 |
+| Spigot 26.x | Compiled successfully against API 26.3 | 25 |
+| Paper 1.21.x | Supported and recommended | 21 |
+| Paper 26.x | Supported API target when a stable build exists | 25 |
+| Purpur/Pufferfish | Supported when the fork, WorldEdit and WorldGuard support the selected game version | Matches server |
+| Folia | Not currently supported | — |
 
-Paper is recommended for production servers.
+WorldEdit and WorldGuard are required. Vault and PlaceholderAPI are optional.
 
----
+LederProtections uses public Bukkit/Spigot APIs and does not import Paper-only,
+Adventure, CraftBukkit or NMS classes. The `api-version` remains `1.21` so the
+same Java 21 jar can retain the 1.21.x baseline and run on newer API-compatible
+servers. Minecraft 26.x itself, plus the current WorldEdit and WorldGuard
+builds for that platform, requires Java 25.
 
-## Java Requirement
+The source compatibility matrix has been compiled with:
 
-LederProtections requires:
+- Spigot API `1.21.1-R0.1-SNAPSHOT`, WorldGuard `7.0.14`, WorldEdit `7.3.14`, Java 21;
+- Spigot API `26.3-R0.1-SNAPSHOT`, WorldGuard `7.0.19`, WorldEdit `7.4.5`, Java 25.
+
+The latest-platform compilation can be reproduced with:
 
 ```text
-Java 21
+gradlew clean compileJava -PtargetJavaVersion=25 \
+  -PspigotApiVersion=26.3-R0.1-SNAPSHOT \
+  -PworldGuardVersion=7.0.19 \
+  -PworldEditVersion=7.4.5
 ```
 
-If your server is not running Java 21, the plugin may fail to load.
+Compile verification is not a replacement for a staging-server smoke test.
+Use matching WorldEdit and WorldGuard builds for the selected Minecraft version.
 
-Check your Java version with:
+## Optional integrations
 
-```bash
-java -version
-```
+`/lep hooks` reports detected and enabled optional plugins. Detection does not
+mean every feature is automatically integrated: Vault and PlaceholderAPI have
+active integrations, while other detected plugins may currently provide only
+compatibility status or a foundation for future work.
 
----
+## Third-party protection-aware actions
 
-## Required Dependencies
+LederProtections cannot safely intercept every action performed entirely inside
+another plugin. For example, a sell-wand plugin may read and empty a chest
+without firing a normal inventory-open event.
 
-LederProtections requires:
+The other plugin should load [[Public API]] and call `canOpenContainer` before
+reading, selling or removing items. It can similarly use `canBreakBlock`,
+`canPlaceBlock` and `canInteractWithBlock`. Invalid/unloaded inputs fail closed.
 
-| Dependency | Required | Purpose |
-|---|---:|---|
-| WorldEdit | Yes | Required by WorldGuard and region handling. |
-| WorldGuard | Yes | Region backend for protections. |
+If an integration does not call the API, cooperation from that plugin's author
+is required; there is no reliable global listener that can infer every custom
+plugin action after the fact.
 
-Both must be installed and working.
+## Production checks
 
----
-
-## Optional Dependencies
-
-| Dependency | Required | Purpose |
-|---|---:|---|
-| Vault | No | Enables economy features. |
-| PlaceholderAPI | No | Enables placeholders. |
-
-Vault is only needed for shop purchases, upgrade costs or teleport costs.
-
-PlaceholderAPI is only needed for using LederProtections placeholders in other plugins.
-
----
-
-## Spigot Compatibility
-
-LederProtections supports Spigot 1.21.x.
-
-The plugin includes compatibility work for Spigot behavior, including GUI interaction safety and inventory synchronization.
-
-Recommended checks on Spigot:
-
-| Test | Expected result |
-|---|---|
-| Start server | Plugin loads without errors. |
-| Open `/p` | GUI opens correctly. |
-| Use GUI clicks | Items cannot be extracted. |
-| Place protection stone | Protection is created. |
-| Run `/lep check` | No problems detected. |
-
----
-
-## Paper Compatibility
-
-Paper is recommended for production servers.
-
-Paper usually provides:
-
-- better performance;
-- better diagnostics;
-- better plugin behavior;
-- improved server features.
-
-Recommended checks on Paper:
-
-| Test | Expected result |
-|---|---|
-| Start server | Plugin loads without errors. |
-| WorldGuard connects | Connected successfully. |
-| PlaceholderAPI registers | Expansion registers if installed. |
-| Update checker runs | Console shows update status. |
-| Protection rules work | Protected actions are blocked correctly. |
-
----
-
-## Purpur Compatibility
-
-Purpur 1.21.x has been tested.
-
-Since Purpur is based on Paper, LederProtections should work similarly to Paper in most cases.
-
-Recommended checks:
-
-- place protection stones;
-- open GUIs;
-- test rule protections;
-- test `/lep admin`;
-- test `/lep check`;
-- test economy features if Vault is used.
-
----
-
-## Pufferfish Compatibility
-
-Pufferfish 1.21.x has been tested.
-
-Since Pufferfish is based on Paper, LederProtections should work similarly to Paper in most cases.
-
-Recommended checks:
-
-- start server;
-- create protection;
-- test `/p`;
-- test `/lep admin`;
-- test anti-exploit checks;
-- test PlaceholderAPI if installed.
-
----
-
-## WorldGuard Compatibility
-
-LederProtections uses WorldGuard as the region backend.
-
-WorldGuard must load correctly before LederProtections can manage protections.
-
-If WorldGuard fails, LederProtections may not be able to create or manage protection regions.
-
----
-
-## WorldEdit Compatibility
-
-WorldGuard requires WorldEdit.
-
-If WorldEdit is missing or incompatible, WorldGuard may fail to load, and LederProtections may not work correctly.
-
----
-
-## Vault Compatibility
-
-Vault is optional.
-
-Use Vault if you want:
-
-- protection shop;
-- paid protection upgrades;
-- teleport costs.
-
-Vault requires a compatible economy plugin.
-
-Vault alone does not provide money.
-
----
-
-## PlaceholderAPI Compatibility
-
-PlaceholderAPI is optional.
-
-When installed, LederProtections registers an internal expansion.
-
-Example placeholder:
-
-```text
-%lederprotections_version%
-```
-
-If PlaceholderAPI is not installed, LederProtections can still run normally.
-
----
-
-## Geyser and Bedrock Players
-
-LederProtections may run on servers that also use Geyser/Floodgate, but Bedrock-specific behavior should be tested by the server owner.
-
-Recommended tests:
-
-| Test | Expected result |
-|---|---|
-| Bedrock player opens `/p` | GUI works correctly. |
-| Bedrock player places stone | Protection is created. |
-| Bedrock player uses members GUI | GUI behaves correctly. |
-| Bedrock player uses `/p border` | Border behavior is acceptable. |
-
-Bedrock support may depend on server setup and other plugins.
-
----
-
-## Other Plugins
-
-LederProtections should work alongside many common plugins, but interactions can vary.
-
-Plugins that may affect behavior:
-
-- other protection plugins;
-- region plugins;
-- combat plugins;
-- economy plugins;
-- inventory/menu plugins;
-- fake-player plugins;
-- redstone/mechanics plugins.
-
-If a conflict appears, test with only:
-
-```text
-WorldEdit
-WorldGuard
-LederProtections
-```
-
-Then add other plugins back one by one.
-
----
-
-## Recommended Production Setup
-
-Recommended setup:
-
-```text
-Paper 1.21.x
-Java 21
-WorldEdit
-WorldGuard
-LederProtections
-Vault optional
-PlaceholderAPI optional
-```
-
----
-
-## Update Compatibility
-
-When updating LederProtections:
-
-1. Stop the server.
-2. Back up the server.
-3. Replace the old LederProtections jar.
-4. Start the server.
-5. Run `/lep version`.
-6. Run `/lep check`.
-7. Test `/p`.
-8. Test placing and removing a protection stone.
-
----
-
-## Troubleshooting
-
-### Plugin does not load
-
-Check that:
-
-- Java 21 is installed;
-- the server is running Minecraft 1.21.x;
-- WorldEdit is installed;
-- WorldGuard is installed;
-- the jar is in the `plugins` folder;
-- there are no duplicate LederProtections jars.
-
----
-
-### GUI issues on Spigot
-
-Check that:
-
-- you are using the latest LederProtections version;
-- no menu plugin is interfering;
-- inventory interactions are not modified by another plugin;
-- you tested with only required dependencies.
-
----
-
-### Economy issues
-
-Check that:
-
-- Vault is installed;
-- an economy plugin is installed;
-- the economy plugin works with Vault;
-- economy features are enabled;
-- there are no economy plugin errors.
-
----
-
-### Placeholder issues
-
-Check that:
-
-- PlaceholderAPI is installed;
-- the server was restarted;
-- LederProtections loaded correctly;
-- the placeholder is typed correctly.
-
----
-
-## Recommended Next Pages
-
-- [[Installation]]
-- [[Dependencies]]
-- [[Configuration]]
-- [[Diagnostics]]
-- [[FAQ]]
+After an update, run `/lep version`, `/lep hooks` and `/lep check`, then test
+stone creation/removal, GUIs, rules, public visits, holograms and each optional
+integration used by the server.

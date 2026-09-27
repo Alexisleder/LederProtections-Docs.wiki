@@ -1,39 +1,58 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Dependencies</h1><p>This page explains the required and optional dependencies for <strong>LederProtections</strong>.</p><hr><h2>Required Dependencies</h2><p>LederProtections requires the following plugins to work:</p>
-Dependency | Required | Purpose
--- | -- | --
-WorldEdit | Yes | Required by WorldGuard and region handling.
-WorldGuard | Yes | Used as the region backend for protections.
+# Dependencies
 
-<p>LederProtections can run without these optional plugins.</p><hr><h2>Vault</h2><p>Vault is optional.</p><p>Install Vault only if you want to use economy-based features such as:</p><ul><li><p>protection shop purchases;</p></li><li><p>protection upgrade costs;</p></li><li><p>teleport costs.</p></li></ul><p>Vault is a bridge between LederProtections and your economy plugin.</p><p>Vault alone does not create an economy.<br>You still need a compatible economy plugin.</p><p>Example economy-related features:</p><pre><code class="language-text">Protection shop
-Protection upgrades with price
-Teleport cost
-</code></pre><p>If Vault is not installed, economy features should be disabled or unavailable depending on your configuration.</p><hr><h2>PlaceholderAPI</h2><p>PlaceholderAPI is optional.</p><p>Install PlaceholderAPI only if you want to use LederProtections placeholders in other plugins, scoreboards, tab plugins, chat plugins or menus.</p><p>Example placeholders:</p><pre><code class="language-text">%lederprotections_version%
-%lederprotections_player_protections_total%
-%lederprotections_current_id%
-%lederprotections_current_owner%
-%lederprotections_current_role%
-</code></pre><p>If PlaceholderAPI is not installed, the plugin can still run normally.</p><hr><h2>Dependency Load Order</h2><p>Recommended plugin setup:</p><pre><code class="language-text">plugins/
-├─ WorldEdit.jar
-├─ WorldGuard.jar
-├─ LederProtections.jar
-├─ Vault.jar              optional
-├─ PlaceholderAPI.jar     optional
-└─ EconomyPlugin.jar      optional
-</code></pre><p>WorldGuard requires WorldEdit.</p><p>LederProtections requires WorldGuard and WorldEdit.</p><p>Vault requires an economy plugin if you want economy features.</p><hr><h2>Minimum Recommended Setup</h2><p>For a basic protection server:</p><pre><code class="language-text">WorldEdit
-WorldGuard
-LederProtections
-</code></pre><p>This setup allows the protection system to work without economy features.</p><hr><h2>Economy Setup</h2><p>For shop, upgrades or teleport costs:</p><pre><code class="language-text">WorldEdit
-WorldGuard
-Vault
-Economy plugin
-LederProtections
-</code></pre><p>The exact economy plugin is up to the server owner.</p><hr><h2>Placeholder Setup</h2><p>For placeholders:</p><pre><code class="language-text">WorldEdit
-WorldGuard
-PlaceholderAPI
-LederProtections
-</code></pre><p>After installing PlaceholderAPI, restart the server and check that the expansion is registered during startup.</p><p>You may see a console message similar to:</p><pre><code class="language-text">[LederProtections] PlaceholderAPI connected: expansion %lederprotections_*% registered successfully.
-</code></pre><hr><h2>Common Dependency Issues</h2><h3>LederProtections does not load</h3><p>Check that:</p><ul><li><p>Java 21 is installed;</p></li><li><p>your server is running Minecraft 1.21.x;</p></li><li><p>WorldEdit is installed;</p></li><li><p>WorldGuard is installed;</p></li><li><p>all plugin versions match your Minecraft version.</p></li></ul><hr><h3>WorldGuard is missing</h3><p>If WorldGuard is missing, LederProtections cannot create or manage protection regions correctly.</p><p>Install WorldGuard and restart the server.</p><hr><h3>WorldEdit is missing</h3><p>WorldGuard requires WorldEdit.</p><p>If WorldEdit is missing, WorldGuard may fail to load, and LederProtections may also fail to connect to its region backend.</p><hr><h3>Economy does not work</h3><p>Check that:</p><ul><li><p>Vault is installed;</p></li><li><p>an economy plugin is installed;</p></li><li><p>the economy plugin is compatible with Vault;</p></li><li><p>economy features are enabled in LederProtections configuration.</p></li></ul><hr><h3>Placeholders do not work</h3><p>Check that:</p><ul><li><p>PlaceholderAPI is installed;</p></li><li><p>the server was restarted after installing PlaceholderAPI;</p></li><li><p>the placeholder is typed correctly;</p></li><li><p>LederProtections loaded successfully.</p></li></ul><hr><h2>Recommended Next Pages</h2><ul><li><p>[[Installation]]</p></li><li><p>[[Configuration]]</p></li><li><p>[[Commands]]</p></li><li><p>[[Permissions]]</p></li><li><p>[[PlaceholderAPI]]</p></li><li><p>[[Shop and Economy]]</p></li></ul></body></html><!--EndFragment-->
-</body>
-</html>
+## Runtime platform
+
+| Minecraft | Java | Notes |
+|---|---|---|
+| 1.21.x | Java 21 | Baseline supported generation. |
+| 26.1-26.3 | Java 25 | Required by the server and current WorldEdit/WorldGuard builds. |
+
+The LederProtections release jar uses Java 21 bytecode, so the same jar can run on Java 21 and newer runtimes. The server and its dependencies determine the minimum Java version.
+
+## Required plugins
+
+### WorldEdit
+
+WorldEdit provides the region and world-operation types used by WorldGuard. Install the Bukkit build that explicitly supports the selected Minecraft version.
+
+### WorldGuard
+
+WorldGuard is LederProtections' protection-region backend. It must load successfully before LederProtections.
+
+For the current compatibility matrix, the source compiles with:
+
+- WorldEdit `7.3.14` and WorldGuard `7.0.14` on the Java 21 / Spigot API 1.21.1 baseline;
+- WorldEdit `7.4.5` and WorldGuard `7.0.19` on Java 25 / Spigot API 26.3.
+
+These are compile-verification points, not a requirement to use an old dependency on every 1.21.x patch. Prefer the newest stable dependency build that supports the exact server version.
+
+## Optional plugins
+
+| Plugin | Purpose |
+|---|---|
+| Vault | Economy bridge for purchases, upgrades, and teleport costs. |
+| Economy provider | Supplies the actual currency implementation used through Vault. |
+| PlaceholderAPI | Exposes `%lederprotections_*%` placeholders to other plugins. |
+| LuckPerms | Permission management; LederProtections still uses Bukkit permissions. |
+| CoreProtect, dynmap, BlueMap, ItemsAdder, Oraxen, MythicMobs, Citizens | Detected optional hooks; some currently provide compatibility status or a foundation for deeper integrations. |
+
+Detection by `/lep hooks` does not mean every optional plugin has an active behavioral integration.
+
+## Troubleshooting
+
+If LederProtections does not load:
+
+1. Check the Java and Minecraft version pair.
+2. Confirm WorldEdit loads without errors.
+3. Confirm WorldGuard loads without errors.
+4. Confirm all three jars target the same Minecraft generation.
+5. Run `/lep hooks` and `/lep info` after the server starts.
+6. Include the complete startup log when reporting a problem.
+
+## Next pages
+
+- [[Installation]]
+- [[Compatibility]]
+- [[Configuration]]
+- [[PlaceholderAPI]]
+- [[Public API]]

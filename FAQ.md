@@ -36,28 +36,30 @@ The plugin may become open source in the future under clear terms.
 
 ### What Minecraft versions are supported?
 
-LederProtections v1.0.0 supports:
+LederProtections 1.4.0 supports:
 
 ```text
 Minecraft 1.21.x
+Minecraft 26.1-26.3
 ```
 
+Minecraft 1.21.x requires Java 21. Minecraft 26.1+ requires Java 25.
 Older versions before 1.21 are not officially supported.
 
 ---
 
 ### What server software is supported?
 
-LederProtections has been tested on:
+LederProtections targets:
 
 | Server software | Status |
 |---|---|
-| Spigot 1.21.x | Supported |
-| Paper 1.21.x | Supported and recommended |
-| Purpur 1.21.x | Supported |
-| Pufferfish 1.21.x | Supported |
+| Spigot 1.21.x | Supported; baseline compile target |
+| Spigot 26.x | Compiled successfully against API 26.3 |
+| Paper 1.21.x and 26.x | Supported when a stable build exists; recommended |
+| Purpur/Pufferfish | Supported when the fork and required dependencies support that Minecraft version |
 
-Paper is recommended for production servers.
+A staging-server smoke test is recommended before production use.
 
 ---
 
@@ -328,8 +330,8 @@ LederProtections can block PvP damage and related knockback behavior depending o
 
 Check:
 
-- Java 21;
-- Minecraft 1.21.x;
+- Java 21 with Minecraft 1.21.x, or Java 25 with Minecraft 26.1+;
+- a supported Minecraft 1.21.x or 26.x server build;
 - WorldEdit installed;
 - WorldGuard installed;
 - no duplicate LederProtections jars;

@@ -1,6 +1,40 @@
-* [Installation](https://github.com/Alexisleder/LederProtections-Docs/wiki/Installation) 
-* [Compatibility](https://github.com/Alexisleder/LederProtections-Docs/wiki/Compatibility)
-* [Configuration](https://github.com/Alexisleder/LederProtections-Docs/wiki/Configuration) 
-* [Commands](https://github.com/Alexisleder/LederProtections-Docs/wiki/Commands)
-* [Dependencies](https://github.com/Alexisleder/LederProtections-Docs/wiki/Dependencies) 
-* [FAQ](https://github.com/Alexisleder/LederProtections-Docs/wiki/FAQ) 
+### Getting started
+
+- [[Home]]
+- [[Installation]]
+- [[Dependencies]]
+- [[Compatibility]]
+- [[Configuration]]
+
+### Usage
+
+- [[Commands]]
+- [[Permissions]]
+- [[Protection Stones]]
+- [[Roles and Members]]
+- [[Rules System]]
+- [[Shop and Economy]]
+- [[Upgrades]]
+- [[Teleportation]]
+- [[Borders]]
+- [[Public Directory]]
+- [[Holograms]]
+- [[PlaceholderAPI]]
+
+### Administration
+
+- [[Diagnostics]]
+- [[Repair Commands]]
+- [[Migration Tools]]
+- [[Audit Logs and Backups]]
+- [[Update Checker]]
+- [[Anti-Exploit Protection]]
+
+### Developers
+
+- [[Public API]]
+
+### Reference
+
+- [[FAQ]]
+- [[Changelog]]

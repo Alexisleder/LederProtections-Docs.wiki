@@ -38,3 +38,10 @@
 
 - [[FAQ]]
 - [[Changelog]]
+
+### Development preview (not stable)
+
+- [[Preview 1.5.0]]
+- [[GUI Themes]]
+- [[Rule Inspection]]
+- [[GUI Release Checklist]]

@@ -20,6 +20,12 @@ recommended when a stable build exists. Folia is not currently supported.
 
 ## Highlights
 
+> **Development preview:** the upcoming `1.5.0-SNAPSHOT` adds configurable GUI
+> themes, optional Head Database icons and rule inspection. These features are
+> **not part of 1.4.1** and still require real-server validation. See
+> [[Preview 1.5.0]], [[GUI Themes]], [[Rule Inspection]] and [[GUI Release Checklist]].
+> The public API contract remains unchanged.
+
 - Configurable protection stones backed by WorldGuard.
 - Personal `/p` GUI and global `/lep admin` browser.
 - Owner, co-owner, member, visitor and blocked roles.

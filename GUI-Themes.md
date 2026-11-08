@@ -1,16 +1,54 @@
-# GUI themes — 1.5.0-SNAPSHOT
+# GUI themes — 1.5.0
 
-Development documentation. This feature is not part of the published 1.4.1 release.
-The new menus still need visual/playtesting on a real server before a stable release.
+Documentation for 1.5.0.
+Validate custom themes on your server before applying them to production.
 
 ## Configuration
 
-LP creates `plugins/LederProtections/menus.yml` once. It never overwrites an existing
-theme. `schema-version: 1` is required. Missing menus/fields inherit the bundled
+### Rule layout and optional head styling
+
+Role rules share a paginated list (14 rules per page, currently two pages). Action
+items are descriptive and non-interactive. The control underneath shows the
+effective allow/block state and toggles it directly. State indicators show the effective state and next action, without a source/origin line. Reset, with confirmation, removes the role's overrides.
+
+`gui-style.default-heads` enables bundled decorative heads; repeated decorative
+head textures within a menu fall back to the original material in slot order.
+State heads intentionally reuse green/red to communicate a consistent state.
+`state-heads`, `allowed-head`, `denied-head` and `clean-background` configure the
+indicators and filler. The rules layout uses `previous-page`, `next-page`,
+`info-0..13` and `state-0..13` controls. Toggling a rule preserves the current page.
+
+With `clean-background: false` (default), `gui-style.border-material` sets the
+outer glass color (cyan) and `fill-material` sets the interior (gray). Both accept
+stained glass pane materials. An explicit menu background overrides these global glass defaults.
+
+The main protection menu contains information, area, management and a public-profile
+button. The new `main-public` menu groups visibility, description, visits, favorites
+and public settings. Private/admin protection lists and the information item always
+display the configured stone block, even when a theme specifies a head. Curated heads
+remain available for profiles in the public directory.
+
+Resource packs are optional and supplied by the server administrator. LP ships and
+sends none. See [external pack setup](https://github.com/Alexisleder/LederProtections-Docs/wiki/External-Resource-Packs). Heads are disabled by
+default; enable them explicitly or configure individual icons in menus.yml.
+
+Public icons accept `public-protections.icons.heads.<id>: "<64-character hash>"`
+and optional `head-names.<id>` labels. The total curated catalogue has 28 slots,
+including materials. Invalid heads and heads beyond the limit are logged and
+ignored. Stored `head:<id>` values resolve only through this administrator list;
+removing an entry makes affected profiles use the default material.
+
+Detected Bedrock users receive ordinary titles/items, never the Java resource pack.
+See [compatibility](https://github.com/Alexisleder/LederProtections-Docs/wiki/Compatibility) for backend API setup and testing limitations.
+
+LP creates `plugins/LederProtections/menus.yml` once. Obsolete rule/category panels,
+the old main menu and stock tiled confirmation panels migrate with a
+`menus.pre-layout-*.yml` backup; other customizations
+are preserved. `schema-version: 1` is required. Missing menus/fields inherit the bundled
 layout; existing `config.yml`, language customizations, category IDs and public
 profiles remain in use. Make a backup before editing an existing theme.
 
-All 21 menu definitions are covered: protection/main management, player/admin
+All 22 menu definitions are covered: protection/main management, player/admin
 lists, public directory/settings/icon picker, members/blocked players, role/action
 rules, environment, co-owner settings, legacy WG flags, shop and confirmations.
 
@@ -104,7 +142,7 @@ other authors are not interchangeable. LP does not bundle HDB or require players
 to install a mod/resource pack for heads.
 
 Missing/loading HDB, unknown IDs or an incompatible API use the material/original
-icon and log a bounded warning. Icon templates (including failed lookups) are cached;
+icon and log a bounded warning. Icon templates (including failed lookups) use a bounded 2048-entry LRU cache;
 each button receives a clone. `/lep reload` and HDB's `DatabaseLoadEvent` invalidate
 the cache. Existing open inventories keep their snapshot until reopened. Installing
 or hot-reloading plugins in a running server is not a supported deployment workflow.
@@ -145,17 +183,19 @@ menus:
 
 LP does not send/create a resource pack. Configure its delivery in the server or
 your pack plugin. With `pack-aware: true`, model overrides and the custom title are
-used after a successful resource-pack status from that player; otherwise the
-material and `fallback-title` (or the original translated title) are used. This tracks
-the player's reported pack status, not a verified particular pack/version. Rejoin
-after enabling LP on a server that already delivered its pack. For multiple packs,
-ensure the theme assets belong to the successfully loaded pack.
+used only after a successful status for the exact UUID configured in
+`resource-pack.external.pack-id`, with `resource-pack.mode: external`. Unrelated
+packs do not activate the theme. Failure or rejection returns to the material and
+`fallback-title` (or original translated title). LP checks load status, not whether
+the pack actually contains your assets. Reconnect after enabling tracking or changing
+its UUID. See [setup and integration limits](https://github.com/Alexisleder/LederProtections-Docs/wiki/External-Resource-Packs).
 
 Legacy integer CustomModelData remains available on the Spigot baseline. `item-model`
 uses a capability check and falls back on older servers; no NMS/Paper-only dependency
 is introduced. Pack formats/model definitions still need to target your client version.
 
-Text supports `&` colors, `{user}` (viewer), `{title}` (original menu title), and on
+Text supports `&` colors, `{user}` (viewer), `{title}` (original menu title),
+`{plain_title}` (original title without color/format codes, useful for dark pack backgrounds), and on
 protection-context menus `{name}`, `{owner}`, `{id}`. Substitution is one-pass.
 There is no new PlaceholderAPI polling loop in themes. Existing hologram/PAPI
 features are unaffected. Keep status/value lore when replacing icons for rule toggles.
@@ -188,3 +228,26 @@ servidor; la edición individual de menús por cada jugador queda para otra etap
 - [Minecraft-Heads catalogue](https://minecraft-heads.com/custom-heads)
 - [Oraxen glyph documentation](https://docs.oraxen.com/configuration/glyphs)
 - [Spigot ItemMeta API](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/meta/ItemMeta.html)
+
+## Navigation and readability
+
+Private-list pages and public-directory filters/sorting/pages are retained during
+the player session and cleared on disconnect. Main-menu Back returns to the
+private list, public directory or administrative view used to enter; the admin
+return checks permission again. Pages are clamped when the number of entries changes.
+
+Empty private lists show a single explanation instead of repeating empty slots.
+The information item uses the protection name, owner, world, size and coordinates.
+Rule controls include a textual check/cross state and the exact next-click action.
+Confirmation descriptions identify the affected protection. Long lore is wrapped
+at 48 visible Unicode code points, retaining legacy colors; names remain intact.
+
+Bundled English/Spanish defaults update through the existing config updater.
+User-customized text is preserved and may need the new placeholders added manually.
+
+## Configuration cleanup
+
+`gui-style` now belongs to `menus.yml`, alongside layouts and icons. Existing values
+from config.yml migrate with backups; explicit values already in menus.yml win.
+Missing fields inherit defaults. Invalid style values reject the menu reload and
+retain the last valid theme. Old config values remain a fallback if file migration fails.

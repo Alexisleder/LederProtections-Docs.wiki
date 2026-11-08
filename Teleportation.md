@@ -50,7 +50,6 @@ teleport:
   enabled: true
   warmup-seconds: 3
   cancel-on-move: true
-  cost: 0.0
 ```
 
 The exact structure may depend on your generated `config.yml`.
@@ -210,7 +209,6 @@ teleport:
   enabled: true
   warmup-seconds: 3
   cancel-on-move: true
-  cost: 0.0
 ```
 
 For economy servers, you may use a small cost:
@@ -344,3 +342,17 @@ Recommended practices:
 - [[Permissions]]
 - [[Protection Stones]]
 - [[Diagnostics]]
+
+## `/p home` in 1.5.0
+
+Use `/p home casa`, `/p home Casa del lago` or `/p home <protection ID>`.
+The target must be owned by you or shared with you as co-owner/member. Colors and
+case do not affect name matching; duplicate names require the ID. Tab completion
+only suggests accessible protections. `/p sethome` defines the destination.
+Warmup, cost, cooldown and safe-location checks still apply. Access is checked again
+before teleporting, including after the warmup. No separate home storage is created.
+
+En español: `/p home casa` usa el nombre o ID de una protección a la que tienes
+acceso. No crea un sistema de homes independiente; `/p sethome` fija el destino.
+
+For the complete teleport/economy schema, use [[Configuration Files]] rather than copying partial examples.

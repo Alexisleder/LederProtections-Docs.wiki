@@ -1,8 +1,8 @@
-# Rule inspection — 1.5.0-SNAPSHOT
+# Rule inspection — 1.5.0
 
-Development documentation; not available in published 1.4.1 builds.
+Available in LederProtections 1.5.0.
 
-`/lep inspect [protection-id] [page]` is a read-only, paginated report. Without an
+`/lep inspect [protection-id] [page] [wg|environment|role]` opens an interactive chat panel for players and a read-only report for console. Without an
 ID, a player inspects the protection at their current position. Console must supply
 an ID. An invalid ID never falls back to the current protection.
 
@@ -61,3 +61,35 @@ necesario copiar todas las reglas de LP a flags de WG.
 `/lep check` detecta diferencias en límites, dueños, miembros y passthrough, pero
 no cambia datos. Los valores heredados, personalizados y efectivos aparecen en la
 consulta. Otros plugins o regiones solapadas aún pueden denegar una acción.
+
+## Interactive chat panel
+
+Players get WorldGuard, environment and role tabs, plus Previous/Next/Refresh.
+Each LP rule shows its effective state and whether it inherits the global default.
+Allow/Block/Inherit controls save an explicit state and refresh the same page.
+Inherit removes that single override; it does not reset every rule for the role.
+
+Owners and administrators can edit. Co-owners need their protection's
+canEditFlags setting. inspect.others alone remains read-only. Every click reloads
+the record and checks current ownership/permissions. A button whose expected
+override no longer matches is rejected and refreshed; repeated clicks cannot
+toggle the state back. Disabled engines cannot be edited here. Persistence failures
+do not reindex or report success. WorldGuard flags remain read-only references.
+
+Commands behind buttons use encoded IDs; display names cannot become command text.
+Console keeps the original paginated plain-text report. Bedrock chat-click support
+depends on the client/bridge; use LP's existing GUIs if those controls are unavailable.
+
+Implementation uses the [Spigot Chat Component API](https://www.spigotmc.org/wiki/the-chat-component-api/)
+and does not require Paper or a new dependency.
+
+### Pruebas en servidor
+
+1. Usa /lep inspect dentro de tu protección o /lep inspect <id>.
+2. Abre Entorno y un rol, cambia una regla y comprueba su efecto en juego.
+3. Pulsa Heredar: debe recuperar el valor global, sin cambiar otras reglas.
+4. Repite un clic antiguo: no debe deshacer el cambio recién guardado.
+5. Cambia dueño/permisos con el panel abierto: el antiguo dueño debe perder acceso.
+6. Prueba un usuario con inspect.others: debe ver el panel sin controles de edición.
+7. Comprueba las páginas, los colores y los clics en los clientes Java admitidos.
+8. Verifica que la pestaña WorldGuard no modifica flags ni passthrough.

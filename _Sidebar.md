@@ -39,9 +39,11 @@
 - [[FAQ]]
 - [[Changelog]]
 
-### Development preview (not stable)
+### Menus and customization
 
-- [[Preview 1.5.0]]
+- [[Release 1.5.0]]
+- [[Configuration Files]]
+- [[External Resource Packs]]
 - [[GUI Themes]]
 - [[Rule Inspection]]
 - [[GUI Release Checklist]]

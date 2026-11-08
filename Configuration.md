@@ -5,6 +5,7 @@ LederProtections creates its files under `plugins/LederProtections/`.
 | File | Purpose |
 |---|---|
 | `config.yml` | Main features, rules, integrations, limits and safety settings. |
+| `menus.yml` | Layouts, icons, text, external-pack presentation and gui-style. |
 | `stones.yml` | Stone types, radii, materials, prices, permissions and upgrades. |
 | `lang/es.yml` | Spanish messages. |
 | `lang/en.yml` | English messages and fallback. |
@@ -144,3 +145,18 @@ for all plugins on that server.
 4. Start the server or run `/lep reload`.
 5. Review validation warnings and run `/lep check`.
 6. Test creation, access rules, teleport and any enabled integrations.
+
+## 1.5.0 upgrade / Actualización
+
+- `gui-style` moves to `menus.yml` with backups. Existing explicit menu values win.
+- The global `actionbar` section is removed. Notifications follow movement/teleport
+  destinations immediately; personal notification preferences still work.
+- Detection-only hook toggles and old local pack URL/hash/profile settings are removed.
+- Nonempty legacy `flags.profiles` remain supported; empty defaults are removed.
+- LP includes no pack and sends no download prompt. External packs remain optional.
+- Invalid menu reloads keep the last valid layout/style. Do not replace a customized
+  file wholesale just to update: inspect the generated backups and merge intentional changes.
+
+[[Configuration Files]] contains the exact downloadable 1.5.0 defaults, examples and
+Spanish instructions. PlaceholderAPI cache/timeouts are advanced settings; normally
+leave them unchanged.

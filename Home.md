@@ -9,7 +9,7 @@ anti-exploit checks.
 
 | Component | Version |
 |---|---|
-| LederProtections | `1.4.1` |
+| LederProtections | `1.5.0` |
 | Public API contract | `1.0` |
 | Public Maven artifact | `com.alexisleder:lederprotections-api:1.0.0` |
 
@@ -20,11 +20,11 @@ recommended when a stable build exists. Folia is not currently supported.
 
 ## Highlights
 
-> **Development preview:** the upcoming `1.5.0-SNAPSHOT` adds configurable GUI
-> themes, optional Head Database icons and rule inspection. These features are
-> **not part of 1.4.1** and still require real-server validation. See
-> [[Preview 1.5.0]], [[GUI Themes]], [[Rule Inspection]] and [[GUI Release Checklist]].
-> The public API contract remains unchanged.
+Version **1.5.0** adds customizable menus, `/p home`, clickable rule inspection,
+configuration cleanup and immediate entry/exit notices. No resource pack is bundled.
+Read [[Release 1.5.0]], [[GUI Themes]], [[External Resource Packs]] and [[Configuration Files]].
+Check the download page for artifact availability; documentation publication does not
+by itself publish the JAR to Modrinth. See [[Compatibility]] for the verification scope.
 
 - Configurable protection stones backed by WorldGuard.
 - Personal `/p` GUI and global `/lep admin` browser.
@@ -63,6 +63,7 @@ recommended when a stable build exists. Folia is not currently supported.
 | Command | Purpose |
 |---|---|
 | `/p` | Personal protection menu. |
+| `/p home <name or ID>` | Teleport to an owned/shared protection. |
 | `/warps` | Public protection directory. |
 | `/p shop` | Protection-stone shop. |
 | `/p border` | Border preview. |
@@ -83,7 +84,7 @@ removes protected inventory contents.
 
 The public contract remains API `1.0` in the separate
 [LederAPI repository](https://github.com/Alexisleder/LederAPI);
-LederProtections `1.4.1` does not change that contract.
+LederProtections `1.5.0` does not change that contract.
 
 ## Metrics and privacy
 

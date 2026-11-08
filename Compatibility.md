@@ -1,44 +1,73 @@
 # Compatibility
 
-## Supported environment
+LP does not include or deliver a resource pack. Server-provided themes use ordinary
+model keys/CMD and optional tracking of an exact external pack UUID. This is not a
+native item-registry adapter or certification of third-party pack managers. See
+[external pack setup and limits](https://github.com/Alexisleder/LederProtections-Docs/wiki/External-Resource-Packs).
 
-| Target | Status | Java |
+## Release 1.5.0 verification — 2026-11-07
+
+| Target | Evidence for this release | Server Java |
 |---|---|---|
-| Minecraft 1.21.x | Supported | 21 |
-| Minecraft 26.1-26.3 | Supported API target | 25 |
-| Spigot 1.21.x | Supported; default compile target is API 1.21.1 | 21 |
-| Spigot 26.x | Compiled successfully against API 26.3 | 25 |
-| Paper 1.21.x | Supported and recommended | 21 |
-| Paper 26.x | Supported API target when a stable build exists | 25 |
-| Purpur/Pufferfish | Supported when the fork, WorldEdit and WorldGuard support the selected game version | Matches server |
-| Folia | Not currently supported | — |
+| Spigot API 1.21.1 | Final build and automated tests; release bytecode target | 21 |
+| Spigot API 26.2 | Final sources compiled successfully | 25 |
+| Spigot API 26.3 | Final sources compiled successfully | 25 |
+| Other 1.21.x / 26.1 patches | Compatibility targets, not individually verified in this closeout | Match server |
+| Paper / Purpur / Pufferfish | Bukkit/Spigot-compatible targets; no separate final runtime matrix recorded | Match server |
+| Geyser / Floodgate | Optional detection/fallback implemented; actual crossplay testing pending | Match Java backend |
+| Folia / future snapshots | Not supported claims | — |
 
-WorldEdit and WorldGuard are required. Vault and PlaceholderAPI are optional.
+The user reported successful local testing during development. Earlier context named
+26.2 as the test environment, but a fresh exact server/Java/WG/WE version capture and
+a checklist of tested actions were not supplied. Do not turn this into a claim that
+all versions or integrations have been tested in-game. The final config cleanup also
+needs checking on each administrator's own configuration.
 
-LederProtections uses public Bukkit/Spigot APIs and does not import Paper-only,
-Adventure, CraftBukkit or NMS classes. The `api-version` remains `1.21` so the
-same Java 21 jar can retain the 1.21.x baseline and run on newer API-compatible
-servers. Minecraft 26.x itself, plus the current WorldEdit and WorldGuard
-builds for that platform, requires Java 25.
+WorldEdit and WorldGuard are required. Vault, PlaceholderAPI and Head Database by
+Arcaniax are optional. Use dependency builds compatible with the actual server.
+The release JAR is built with Java 21 bytecode and `api-version: 1.21`; newer servers
+may require a newer JVM independently of the plugin's bytecode level.
 
-The source compatibility matrix has been compiled with:
+[Minecraft 26.3 is a released version](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3).
+[Paper's Java matrix](https://docs.papermc.io/paper/getting-started/) lists Java 21 for
+1.20–1.21.11 and Java 25 for 26.1+. These upstream requirements do not certify LP.
 
-- Spigot API `1.21.1-R0.1-SNAPSHOT`, WorldGuard `7.0.14`, WorldEdit `7.3.14`, Java 21;
-- Spigot API `26.3-R0.1-SNAPSHOT`, WorldGuard `7.0.19`, WorldEdit `7.4.5`, Java 25.
+The final source compilation matrix uses:
 
-The latest-platform compilation can be reproduced with:
+- Baseline: Spigot API `1.21.1-R0.1-SNAPSHOT`, WG `7.0.14`, WE `7.3.14`, Java 21.
+- Modern: Spigot API `26.2-R0.1-SNAPSHOT` and `26.3-R0.1-SNAPSHOT`, WG `7.0.19`,
+  WE `7.4.5`, Java 25. These are compile inputs, not a universal dependency recommendation.
 
-```text
-gradlew clean compileJava -PtargetJavaVersion=25 \
-  -PspigotApiVersion=26.3-R0.1-SNAPSHOT \
-  -PworldGuardVersion=7.0.19 \
-  -PworldEditVersion=7.4.5
+Reproduce the modern compile in PowerShell:
+
+```powershell
+./gradlew clean compileJava '-PtargetJavaVersion=25' '-PspigotApiVersion=26.3-R0.1-SNAPSHOT' '-PworldGuardVersion=7.0.19' '-PworldEditVersion=7.4.5'
 ```
 
-Compile verification is not a replacement for a staging-server smoke test.
-Use matching WorldEdit and WorldGuard builds for the selected Minecraft version.
+Then rebuild the distribution with `./gradlew clean test shadowJar` using the default
+Java 21 target. Do not distribute a Java 25 test build as the Java 21 baseline JAR.
+See the [runtime checklist](https://github.com/Alexisleder/LederProtections-Docs/wiki/GUI-Release-Checklist) for remaining checks.
 
 ## Optional integrations
+
+### Geyser / Floodgate preview
+
+LP detects Bedrock players through the optional public Floodgate 2 API or Geyser API,
+never by username prefixes. With the API available on the backend, Bedrock users
+receive ordinary inventory menus, readable fallback titles and vanilla state items;
+the Java resource pack is not offered to them. Custom player-head menu icons use a
+plain item fallback with their names/lore. Authorization stays on the Java server
+and uses the connected player's UUID.
+
+Install/configure Floodgate on the backend when it lives behind a proxy; merely
+installing it on the proxy does not expose its API to LP. This integration does not
+implement native Bedrock forms or a Bedrock resource pack. Automated tests cover
+disabling Java theme rendering for detected Bedrock players; real crossplay tests,
+including linked accounts and permission checks, are pending.
+
+Sources: [Floodgate API](https://geysermc.org/wiki/floodgate/api/),
+[Geyser API](https://geysermc.org/wiki/geyser/api/),
+[resource pack limitations](https://geysermc.org/wiki/geyser/faq/).
 
 `/lep hooks` reports detected and enabled optional plugins. Detection does not
 mean every feature is automatically integrated: Vault and PlaceholderAPI have
@@ -51,7 +80,7 @@ LederProtections cannot safely intercept every action performed entirely inside
 another plugin. For example, a sell-wand plugin may read and empty a chest
 without firing a normal inventory-open event.
 
-The other plugin should load [[Public API]] and call `canOpenContainer` before
+The other plugin should load [Public API](https://github.com/Alexisleder/LederProtections-Docs/wiki/Public-API) and call `canOpenContainer` before
 reading, selling or removing items. It can similarly use `canBreakBlock`,
 `canPlaceBlock` and `canInteractWithBlock`. Invalid/unloaded inputs fail closed.
 

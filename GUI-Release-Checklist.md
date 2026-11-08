@@ -1,6 +1,6 @@
 # GUI/QoL release validation
 
-Target: 1.5.0-SNAPSHOT. Do not mark a platform as runtime-tested based on compilation.
+Target: 1.5.0. Do not mark a platform as runtime-tested based on compilation.
 
 ## Automated
 
@@ -9,10 +9,10 @@ malformed input, protected slot mappings, reload rollback, texture URL validatio
 optional HDB/cache/clone behavior with mocks, unsafe click types, inspection
 permissions and read-only WG comparisons. Mock tests are not gameplay tests.
 
-## Required before stable release (not yet performed)
+## Runtime checklist for your deployment
 
 - Start a disposable Spigot server with compatible WorldEdit/WorldGuard. Confirm
-  all 21 menu definitions load; create a protection and open every reachable menu.
+  all 22 menu definitions load; create a protection and open every reachable menu.
 - Repeat on a supported Paper build. Record exact MC/Java/WG/WE versions.
 - Reorder main/management controls, shrink paginated lists and navigate all pages;
   confirm the selected protection/member always matches what was displayed.
@@ -37,5 +37,16 @@ permissions and read-only WG comparisons. Mock tests are not gameplay tests.
   Record counts and average/max; compare under similar server load. No benchmark
   improvement is claimed until these measurements are performed.
 
-Folia, custom item-provider adapters, pack distribution and per-player layout
+Folia, native item-provider adapters, pack distribution and per-player layout
 editing are outside this release scope.
+
+## External-pack-only release checks
+
+- Fresh install: mode off, ordinary items, no download prompt, no local HTTP port.
+- Upgrade from auto/local/standalone: warning, no delivery, existing files untouched.
+- Upgrade menus using retired LP glyphs/models: readable fallback, original file and
+  customized slots preserved. Replace old references explicitly after backing up.
+- External mode: exact UUID success enables models; unrelated status events do not.
+  Decline/failure/discard disables matching styling. Reconnect after changing UUID.
+- Try all three docs/examples menu fragments; verify native stone info and permissions.
+- Validate third-party managers and Bedrock in-game before claiming compatibility.

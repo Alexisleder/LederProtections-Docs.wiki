@@ -13,6 +13,7 @@ The root command aliases are `/lederprotections`, `/lep`, `/protection`,
 | `/p border` | Border preview. |
 | `/p rename [id] <name>` | Rename an allowed protection. |
 | `/p transfer [id] <player>` | Transfer ownership. |
+| `/p home <name or ID>` | Teleport to an owned, co-owned or member protection. |
 | `/p sethome` | Set the teleport point. |
 | `/p member ...` | Manage members. |
 | `/p coowner ...` | Manage co-owners. |
@@ -48,3 +49,5 @@ Most management actions are also available through the GUI.
 | `/lep import protections <file>` | Import validated records. |
 
 Use a backup and dry-run before every import. See [[Migration Tools]].
+
+Names with spaces are accepted: `/p home Casa del lago`. Matching ignores colors and case. Duplicate names require an ID; tab completion only lists accessible protections. See [[Teleportation]].

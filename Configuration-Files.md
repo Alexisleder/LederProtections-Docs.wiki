@@ -1,18 +1,18 @@
-# Configuration files — 1.5.0
+# Configuration files — 1.5.1
 
-These are exact defaults from the built LederProtections 1.5.0 JAR, not a running
+These are exact defaults from the built LederProtections 1.5.1 JAR, not a running
 server's private data. No protections, player UUID lists, tokens or server credentials
-are included. Versioned copies remain under `resources/v1.5.0/`; `resources/` tracks
+are included. Versioned copies remain under `resources/v1.5.1/`; `resources/` tracks
 the documented current version.
 
 | File | Links |
 |---|---|
-| `config.yml` | [View](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.0/config.yml) · [Raw/download](https://raw.githubusercontent.com/Alexisleder/LederProtections-Docs/main/resources/v1.5.0/config.yml) |
-| `menus.yml` | [View](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.0/menus.yml) · [Raw/download](https://raw.githubusercontent.com/Alexisleder/LederProtections-Docs/main/resources/v1.5.0/menus.yml) |
-| `stones.yml` | [View](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.0/stones.yml) · [Raw/download](https://raw.githubusercontent.com/Alexisleder/LederProtections-Docs/main/resources/v1.5.0/stones.yml) |
-| `lang/es.yml` | [View](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.0/lang/es.yml) · [Raw/download](https://raw.githubusercontent.com/Alexisleder/LederProtections-Docs/main/resources/v1.5.0/lang/es.yml) |
-| `lang/en.yml` | [View](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.0/lang/en.yml) · [Raw/download](https://raw.githubusercontent.com/Alexisleder/LederProtections-Docs/main/resources/v1.5.0/lang/en.yml) |
-| `plugin.yml` | [View](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.0/plugin.yml) · [Raw/download](https://raw.githubusercontent.com/Alexisleder/LederProtections-Docs/main/resources/v1.5.0/plugin.yml) |
+| `config.yml` | [View](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.1/config.yml) · [Raw/download](https://raw.githubusercontent.com/Alexisleder/LederProtections-Docs/main/resources/v1.5.1/config.yml) |
+| `menus.yml` | [View](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.1/menus.yml) · [Raw/download](https://raw.githubusercontent.com/Alexisleder/LederProtections-Docs/main/resources/v1.5.1/menus.yml) |
+| `stones.yml` | [View](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.1/stones.yml) · [Raw/download](https://raw.githubusercontent.com/Alexisleder/LederProtections-Docs/main/resources/v1.5.1/stones.yml) |
+| `lang/es.yml` | [View](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.1/lang/es.yml) · [Raw/download](https://raw.githubusercontent.com/Alexisleder/LederProtections-Docs/main/resources/v1.5.1/lang/es.yml) |
+| `lang/en.yml` | [View](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.1/lang/en.yml) · [Raw/download](https://raw.githubusercontent.com/Alexisleder/LederProtections-Docs/main/resources/v1.5.1/lang/en.yml) |
+| `plugin.yml` | [View](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.1/plugin.yml) · [Raw/download](https://raw.githubusercontent.com/Alexisleder/LederProtections-Docs/main/resources/v1.5.1/plugin.yml) |
 
 `plugin.yml` is metadata/permissions reference only; do not install it as a separate
 configuration file. Place config, menus and stones under `plugins/LederProtections/`,
@@ -22,9 +22,9 @@ invalid menus retain their last valid configuration.
 
 ## Menu examples
 
-- [Vanilla materials](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.0/examples/menus-vanilla.yml)
-- [Optional Minecraft head](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.0/examples/menus-heads.yml)
-- [External pack model](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.0/examples/menus-external-pack.yml)
+- [Vanilla materials](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.1/examples/menus-vanilla.yml)
+- [Optional Minecraft head](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.1/examples/menus-heads.yml)
+- [External pack model](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.5.1/examples/menus-external-pack.yml)
 
 Examples are alternatives and inherit omitted defaults. The external model key is
 illustrative: create it in your own pack and configure its actual UUID before use.

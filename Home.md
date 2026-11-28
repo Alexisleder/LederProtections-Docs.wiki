@@ -31,7 +31,7 @@ by itself publish the JAR to Modrinth. See [[Compatibility]] for the verificatio
 - Owner, co-owner, member, visitor and blocked roles.
 - Fine-grained rules for building, containers, doors, entities, PvP and more.
 - Vault shop, upgrades and teleport costs when an economy is installed.
-- `/warps` public protection directory with categories, search and favorites.
+- `/pwarps` public protection directory with categories, search and favorites.
 - Native Bukkit `TextDisplay` holograms with global and per-protection controls.
 - Internal persistent PlaceholderAPI expansion with complete player, region,
   public-directory and hologram metadata.
@@ -64,7 +64,7 @@ by itself publish the JAR to Modrinth. See [[Compatibility]] for the verificatio
 |---|---|
 | `/p` | Personal protection menu. |
 | `/p home <name or ID>` | Teleport to an owned/shared protection. |
-| `/warps` | Public protection directory. |
+| `/pwarps` | Public protection directory. |
 | `/p shop` | Protection-stone shop. |
 | `/p border` | Border preview. |
 | `/lep admin` | Server-wide admin browser. |
@@ -101,3 +101,5 @@ plugin must call the public API before performing its protected action.
 
 Include `/lep version`, `/lep info`, `/lep check`, server software, dependency
 versions and relevant console errors when reporting a problem.
+
+[1.5.1 release notes](Release-1.5.1)

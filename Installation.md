@@ -35,7 +35,7 @@ Do not use `/reload`. Restart the server after installing, removing, or replacin
 2. Place it and confirm that the protection and WorldGuard region are created.
 3. Open `/p` and verify the protection appears.
 4. Test the border preview and the rules used by the server.
-5. Publish one temporary test protection and verify `/warps` and its hologram.
+5. Publish one temporary test protection and verify `/pwarps` and its hologram.
 6. Join with a non-administrator account and confirm it receives no unintended access.
 
 ## Updating

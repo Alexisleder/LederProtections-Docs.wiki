@@ -41,6 +41,7 @@
 
 ### Menus and customization
 
+- [[Release 1.5.1]]
 - [[Release 1.5.0]]
 - [[Configuration Files]]
 - [[External Resource Packs]]

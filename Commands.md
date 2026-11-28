@@ -18,7 +18,7 @@ The root command aliases are `/lederprotections`, `/lep`, `/protection`,
 | `/p member ...` | Manage members. |
 | `/p coowner ...` | Manage co-owners. |
 | `/p block ...` | Manage blocked players. |
-| `/warps` | Public protection directory. |
+| `/pwarps` | Public protection directory. |
 
 Most management actions are also available through the GUI.
 

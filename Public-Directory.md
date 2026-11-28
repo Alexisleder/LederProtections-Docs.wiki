@@ -1,6 +1,6 @@
 # Public Directory
 
-The `/warps` command (`/pwarps`, `/protectionwarps`) opens an opt-in directory
+The `/pwarps` command (`/lpwarps`, `/p warps`) opens an opt-in directory
 of public protections. Players need `lederprotections.warps`.
 
 Publishing never grants build, container, member or management permissions. It
@@ -50,3 +50,5 @@ Base64 profile value. Set `head-texture: ""` to use the configured material.
 Invalid hashes safely fall back to the material icon. LederProtections does not
 query a head catalogue at runtime. Browse textures at
 [Minecraft-Heads](https://minecraft-heads.com/custom-heads).
+
+Players need both `lederprotections.use` and `lederprotections.warps`, or `lederprotections.admin`. With unauthorized completions hidden, LP refreshes the command list within 40 ticks of a permission change.

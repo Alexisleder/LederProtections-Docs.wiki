@@ -1,6 +1,6 @@
 # Permissions
 
-Testing 1.6.0 · [[Bedrock menus and protection access|Preview-1.6.0]]
+The access diagnostic requires `lederprotections.admin`. Read-only access does not grant permission to edit rules. · [Bedrock menus and protection access](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.0)
 
 | Permission | Default | Purpose |
 |---|---:|---|

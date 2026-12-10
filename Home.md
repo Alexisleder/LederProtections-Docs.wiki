@@ -1,6 +1,6 @@
 # LederProtections Wiki
 
-Testing 1.6.0 · [[Bedrock menus and protection access|Preview-1.6.0]]
+**Stable release · 1.6.0** · [Download 1.6.0 on Modrinth](https://modrinth.com/plugin/lederprotections/version/5OH3VqHZ) · [Bedrock menus and protection access](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.0)
 
 LederProtections is a protection-stone plugin for Minecraft 1.21.x and 26.x. It
 uses WorldGuard and WorldEdit for regions and adds GUI management, role-based
@@ -11,7 +11,7 @@ anti-exploit checks.
 
 | Component | Version |
 |---|---|
-| LederProtections | `1.5.1` |
+| LederProtections | `1.6.0` |
 | Public API contract | `1.0` |
 | Public Maven artifact | `com.alexisleder:lederprotections-api:1.0.0` |
 
@@ -22,11 +22,9 @@ recommended when a stable build exists. Folia is not currently supported.
 
 ## Highlights
 
-Version **1.5.0** adds customizable menus, `/p home`, clickable rule inspection,
-configuration cleanup and immediate entry/exit notices. No resource pack is bundled.
-Read [[Release 1.5.0]], [[GUI Themes]], [[External Resource Packs]] and [[Configuration Files]].
-Check the download page for artifact availability; documentation publication does not
-by itself publish the JAR to Modrinth. See [[Compatibility]] for the verification scope.
+Bedrock players can use native forms through Geyser or Floodgate. Java players keep inventory menus. Visitors can only inspect published, visible profiles by default. Administrators can check access with `/lep debug access <player> [id]`.
+
+See [[Configuration Files]] and [[Compatibility]]. Minecraft 26.4 support remains preliminary.
 
 - Configurable protection stones backed by WorldGuard.
 - Personal `/p` GUI and global `/lep admin` browser.
@@ -104,4 +102,4 @@ plugin must call the public API before performing its protected action.
 Include `/lep version`, `/lep info`, `/lep check`, server software, dependency
 versions and relevant console errors when reporting a problem.
 
-[1.5.1 release notes](Release-1.5.1)
+[1.6.0 release notes](Release-1.6.0)

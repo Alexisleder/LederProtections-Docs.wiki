@@ -1,6 +1,6 @@
 # Diagnostics
 
-The 1.6.0 preview includes a read-only access diagnostic that works with debug mode disabled. · [[Bedrock menus and protection access|Preview-1.6.0]]
+Use `/lep debug access <player> [id]` with the exact online name, including any Floodgate prefix. Look at a stone within eight blocks or supply its ID. Console requires the ID. Debug logging can stay disabled. · [Bedrock menus and protection access](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.0)
 
 This page explains the diagnostic tools available in **LederProtections**.
 

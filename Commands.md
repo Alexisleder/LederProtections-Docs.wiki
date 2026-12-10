@@ -1,6 +1,6 @@
 # Commands
 
-The 1.6.0 preview adds `/lep debug access <player> [id]` for administrators. · [[Bedrock menus and protection access|Preview-1.6.0]]
+Administrators can run `/lep debug access <player> [id]` with `lederprotections.admin`. · [Bedrock menus and protection access](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.0)
 
 The root command aliases are `/lederprotections`, `/lep`, `/protection`,
 `/protections`, `/protecciones` and `/p`.

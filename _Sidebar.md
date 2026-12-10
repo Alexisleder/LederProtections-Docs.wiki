@@ -1,6 +1,6 @@
 ### Getting started
 
-Testing 1.6.0 · [[Bedrock menus and protection access|Preview-1.6.0]]
+**Stable · [1.6.0](Release-1.6.0)** · [Download 1.6.0 on Modrinth](https://modrinth.com/plugin/lederprotections/version/5OH3VqHZ) · [Bedrock menus and protection access](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.0)
 
 - [[Home]]
 - [[Installation]]
@@ -43,6 +43,7 @@ Testing 1.6.0 · [[Bedrock menus and protection access|Preview-1.6.0]]
 
 ### Menus and customization
 
+- [Release 1.6.0](Release-1.6.0)
 - [[Release 1.5.1]]
 - [[Release 1.5.0]]
 - [[Configuration Files]]

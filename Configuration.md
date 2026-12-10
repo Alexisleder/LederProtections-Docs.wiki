@@ -1,6 +1,6 @@
 # Configuration
 
-See the preview for `bedrock-menus.yml` and the new visitor policy. · [[Bedrock menus and protection access|Preview-1.6.0]]
+Configure native forms in `bedrock-menus.yml` and stone access in `config.yml` under `protection-interaction.visitor-access`. See [downloadable defaults](Configuration-Files). · [Bedrock menus and protection access](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.0)
 
 LederProtections creates its files under `plugins/LederProtections/`.
 

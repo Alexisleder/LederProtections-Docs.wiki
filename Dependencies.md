@@ -1,5 +1,13 @@
 # Dependencies
 
+## Geyser and Floodgate
+
+Native forms are enabled by default in `bedrock-menus.yml`. Make the Geyser or Floodgate API available on the backend running LederProtections. A proxy-only installation may leave the backend unable to detect Bedrock players. Detection uses the API, never a name prefix.
+
+Java players keep inventory menus. Bedrock players can also use inventory fallback. Permissions are checked on the server using the connected identity. No extra forms plugin or Bedrock resource pack is required.
+
+[Bedrock menus and protection access](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.0)
+
 ## Runtime platform
 
 | Minecraft | Java | Notes |

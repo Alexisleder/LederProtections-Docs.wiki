@@ -1,5 +1,7 @@
 ### Getting started
 
+Testing 1.6.0 · [[Bedrock menus and protection access|Preview-1.6.0]]
+
 - [[Home]]
 - [[Installation]]
 - [[Dependencies]]

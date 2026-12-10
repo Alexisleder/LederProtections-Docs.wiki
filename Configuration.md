@@ -1,5 +1,7 @@
 # Configuration
 
+See the preview for `bedrock-menus.yml` and the new visitor policy. · [[Bedrock menus and protection access|Preview-1.6.0]]
+
 LederProtections creates its files under `plugins/LederProtections/`.
 
 | File | Purpose |

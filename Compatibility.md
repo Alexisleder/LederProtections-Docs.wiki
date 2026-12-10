@@ -1,5 +1,7 @@
 # Compatibility
 
+Testing 1.6.0 · [[Bedrock menus and protection access|Preview-1.6.0]]
+
 ## 1.5.1 directory and storage changes — 2026-11-27
 
 | Local test server | Java | WorldGuard | WorldEdit |

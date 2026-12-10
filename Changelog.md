@@ -1,5 +1,7 @@
 # Changelog
 
+Testing 1.6.0 · [[Bedrock menus and protection access|Preview-1.6.0]]
+
 ## 1.5.1 — Directory permissions and storage reliability
 
 - With unauthorized completions hidden, players only see LP's standalone directory commands when they can use them. The server refreshes their command list when directory access changes.

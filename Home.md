@@ -1,5 +1,7 @@
 # LederProtections Wiki
 
+Testing 1.6.0 · [[Bedrock menus and protection access|Preview-1.6.0]]
+
 LederProtections is a protection-stone plugin for Minecraft 1.21.x and 26.x. It
 uses WorldGuard and WorldEdit for regions and adds GUI management, role-based
 rules, economy, upgrades, safe teleports, public warps, holograms, diagnostics and
@@ -9,7 +11,7 @@ anti-exploit checks.
 
 | Component | Version |
 |---|---|
-| LederProtections | `1.5.0` |
+| LederProtections | `1.5.1` |
 | Public API contract | `1.0` |
 | Public Maven artifact | `com.alexisleder:lederprotections-api:1.0.0` |
 

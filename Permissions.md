@@ -1,5 +1,7 @@
 # Permissions
 
+Testing 1.6.0 · [[Bedrock menus and protection access|Preview-1.6.0]]
+
 | Permission | Default | Purpose |
 |---|---:|---|
 | `lederprotections.use` | true | Basic player features. |

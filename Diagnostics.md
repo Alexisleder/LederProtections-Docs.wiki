@@ -1,5 +1,7 @@
 # Diagnostics
 
+The 1.6.0 preview includes a read-only access diagnostic that works with debug mode disabled. · [[Bedrock menus and protection access|Preview-1.6.0]]
+
 This page explains the diagnostic tools available in **LederProtections**.
 
 Diagnostics help server owners check plugin status, protection data, compatibility and update information.

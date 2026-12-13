@@ -7,6 +7,7 @@ LederProtections creates its files under `plugins/LederProtections/`.
 | File | Purpose |
 |---|---|
 | `config.yml` | Main features, rules, integrations, limits and safety settings. |
+| `bedrock-menus.yml` | Native forms, labels and fallback settings. |
 | `menus.yml` | Layouts, icons, text, external-pack presentation and gui-style. |
 | `stones.yml` | Stone types, radii, materials, prices, permissions and upgrades. |
 | `lang/es.yml` | Spanish messages. |
@@ -14,9 +15,9 @@ LederProtections creates its files under `plugins/LederProtections/`.
 | `protections.yml` | Managed protection data; do not edit while the server is running. |
 | `public-protections.yml` | Public profiles, favorites and visit metadata. |
 
-Missing bundled keys are merged safely on startup and `/lep reload`; existing
-custom values are preserved and backups/default snapshots are maintained. Keep
-your own server backup before every update.
+In 1.6.1 the updater preserves an existing `stones.yml` as edited. Startup uses previous snapshots to identify newly introduced configuration and language keys. Back up the plugin folder before updating.
+
+`/lep reload` checks settings, languages, stones and both menu formats before applying them. If validation fails, correct the file named in the message and retry. See [the single-stone example](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.6.1/examples/stones-single.yml).
 
 ## Reloading
 

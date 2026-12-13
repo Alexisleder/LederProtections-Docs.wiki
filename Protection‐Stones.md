@@ -1,5 +1,13 @@
 # Protection Stones
 
+## Single-stone setup in 1.6.1
+
+Keep one entry under `stones`, set its `max-protections` to `1` and disable upgrades. The [tested example](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.6.1/examples/stones-single.yml) uses coal ore, a 9 x 9 area and a shop price of 5000. Save it as `stones.yml` after backing up your file.
+
+Keep `limits.enabled` and `limits.per-type.use-stones-max-protections` enabled. Test with a regular account because administrators bypass limits by default. For a total cap across multiple tiers, use `limits.global.max-protections`.
+
+If existing protections reference a removed ID, restore its original entry and material before breaking those stones. To retire a tier from the shop while preserving returns, keep its entry and set `economy.shop-enabled` to `false`.
+
 Protection stones are the core feature of **LederProtections**.
 
 Players place a special item in the world to create a protected region.

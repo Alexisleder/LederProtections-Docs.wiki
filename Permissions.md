@@ -1,5 +1,9 @@
 # Permissions
 
+## Protection limits in 1.6.2
+
+Transfers check the recipient's global and per-type limits. Offline recipients use base limits. Ask a player with rank bonuses to connect before transferring. Dotted permission overrides are supported. Test with a non-admin account because `limits.admin-bypass` defaults to true. [Shop limits](Shop-and-Economy)
+
 The access diagnostic requires `lederprotections.admin`. Read-only access does not grant permission to edit rules. · [Bedrock menus and protection access](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.0)
 
 | Permission | Default | Purpose |

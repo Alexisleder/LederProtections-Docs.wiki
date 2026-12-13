@@ -1,5 +1,7 @@
 ### Getting started
 
+**[1.6.2 preview](Release-1.6.2)** | [Files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2)
+
 **[Stable 1.6.1](Release-1.6.1)** | [Download 1.6.1 on Modrinth](https://modrinth.com/plugin/lederprotections/version/CUzJcsZe)
 
 - [[Home]]

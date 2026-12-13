@@ -1,5 +1,18 @@
 # Shop and Economy
 
+## Buying at the limit in 1.6.2
+
+```yaml
+shop:
+  prevent-purchase-at-limit: true
+  hide-locked-stones: false
+  hide-limit-reached-stones: false
+```
+
+Only placed protections count. With a global cap of one, a player who already owns a protection cannot buy another stone by default. Set the first option to `false` to allow purchases for gifts. Keep the last option disabled so those stones remain visible. Placement still checks both limits.
+
+Checkout always checks inventory space. Permission changes take effect before payment and changed prices require another confirmation.
+
 This page explains how shop and economy features work in **LederProtections**.
 
 LederProtections can run without economy features, but if you want players to buy protection stones, pay for upgrades or pay teleport costs, you need **Vault** and a compatible economy plugin.

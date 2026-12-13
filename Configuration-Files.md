@@ -1,4 +1,10 @@
-# Configuration files — 1.6.1
+# Configuration files
+
+## Updating to 1.6.2
+
+[Download the versioned files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2) or [review the changes](Release-1.6.2). Back up the plugin folder, stop the server, replace the JAR and restart. Keep your existing files.
+
+Startup fills missing settings in `config.yml`, both menu files and the bundled English and Spanish language files. It adds four fields to existing stone types without restoring deleted IDs. Backups of changed files are in `backups/config-updates/`. Custom menu slots are preserved. Use `/lep reload` to validate later edits.
 
 **Stable release 1.6.1** | [Download 1.6.1 on Modrinth](https://modrinth.com/plugin/lederprotections/version/CUzJcsZe) | [Custom stones and safer reloads](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.1) | [Configuration files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.1)
 

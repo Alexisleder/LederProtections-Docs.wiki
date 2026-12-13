@@ -1,5 +1,18 @@
 # Upgrades
 
+## Upgrade checks in 1.6.2
+
+An upgrade replaces a protection, so a full global allowance does not prevent upgrading. The owner must be online, including for administrative upgrades. The destination must have room for existing members and co-owners.
+
+```yaml
+upgrades:
+  require-target-permission: true
+  respect-target-limits: true
+  require-confirmation: true
+```
+
+These settings control the owner's destination stone permission, the destination type limit and the confirmation screen, respectively.
+
 This page explains how protection upgrades work in **LederProtections**.
 
 Upgrades allow players to increase the size of an existing protection instead of removing it and placing a larger stone manually.

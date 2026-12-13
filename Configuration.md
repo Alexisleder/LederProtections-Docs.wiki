@@ -1,5 +1,11 @@
 # Configuration
 
+## Updating to 1.6.2
+
+[Download the versioned files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2) or [review the changes](Release-1.6.2). Back up the plugin folder, stop the server, replace the JAR and restart. Keep your existing files.
+
+Startup fills missing settings in `config.yml`, both menu files and the bundled English and Spanish language files. It adds four fields to existing stone types without restoring deleted IDs. Backups of changed files are in `backups/config-updates/`. Custom menu slots are preserved. Use `/lep reload` to validate later edits.
+
 Configure native forms in `bedrock-menus.yml` and stone access in `config.yml` under `protection-interaction.visitor-access`. See [downloadable defaults](Configuration-Files). · [Bedrock menus and protection access](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.0)
 
 LederProtections creates its files under `plugins/LederProtections/`.

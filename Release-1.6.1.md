@@ -1,5 +1,7 @@
 # LederProtections 1.6.1 — Custom stones and safer configuration reloads
 
+**Stable release 1.6.1** | [Download 1.6.1 on Modrinth](https://modrinth.com/plugin/lederprotections/version/CUzJcsZe)
+
 ## Fixes
 
 - Administrators can keep a single protection stone or a custom catalog. Startup and `/lep reload` preserve deleted stone types, optional fields and comments in an existing `stones.yml`.

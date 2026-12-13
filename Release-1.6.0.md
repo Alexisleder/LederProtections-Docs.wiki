@@ -1,6 +1,6 @@
 # LederProtections 1.6.0 — Native Bedrock menus and protection access
 
-**Stable release · 1.6.0** · [Download 1.6.0 on Modrinth](https://modrinth.com/plugin/lederprotections/version/5OH3VqHZ) · [Configuration files](Configuration-Files)
+**Release · 1.6.0** · [Download 1.6.0 on Modrinth](https://modrinth.com/plugin/lederprotections/version/5OH3VqHZ) · [Configuration files](Configuration-Files)
 
 ## Bedrock
 

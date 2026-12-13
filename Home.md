@@ -1,8 +1,6 @@
 # LederProtections Wiki
 
-**Upcoming 1.6.1** | [Custom stones and safer reloads](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.1) | [Configuration files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.1)
-
-**Stable release · 1.6.0** · [Download 1.6.0 on Modrinth](https://modrinth.com/plugin/lederprotections/version/5OH3VqHZ) · [Bedrock menus and protection access](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.0)
+**Stable release 1.6.1** | [Download 1.6.1 on Modrinth](https://modrinth.com/plugin/lederprotections/version/CUzJcsZe) | [Custom stones and safer reloads](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.1) | [Configuration files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.1)
 
 LederProtections is a protection-stone plugin for Minecraft 1.21.x and 26.x. It
 uses WorldGuard and WorldEdit for regions and adds GUI management, role-based
@@ -13,7 +11,7 @@ anti-exploit checks.
 
 | Component | Version |
 |---|---|
-| LederProtections | `1.6.0` |
+| LederProtections | `1.6.1` |
 | Public API contract | `1.0` |
 | Public Maven artifact | `com.alexisleder:lederprotections-api:1.0.0` |
 
@@ -23,6 +21,8 @@ WorldEdit and WorldGuard all support the selected Minecraft version. Paper is
 recommended when a stable build exists. Folia is not currently supported.
 
 ## Highlights
+
+Version 1.6.1 preserves custom stone catalogs and validates reloads before applying changes.
 
 Bedrock players can use native forms through Geyser or Floodgate. Java players keep inventory menus. Visitors can only inspect published, visible profiles by default. Administrators can check access with `/lep debug access <player> [id]`.
 
@@ -104,4 +104,4 @@ plugin must call the public API before performing its protected action.
 Include `/lep version`, `/lep info`, `/lep check`, server software, dependency
 versions and relevant console errors when reporting a problem.
 
-[1.6.0 release notes](Release-1.6.0)
+[1.6.1 release notes](Release-1.6.1)

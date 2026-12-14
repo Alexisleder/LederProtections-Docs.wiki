@@ -22,11 +22,12 @@ With `clean-background: false` (default), `gui-style.border-material` sets the
 outer glass color (cyan) and `fill-material` sets the interior (gray). Both accept
 stained glass pane materials. An explicit menu background overrides these global glass defaults.
 
-The main protection menu contains information, area, management and a public-profile
-button. The new `main-public` menu groups visibility, description, visits, favorites
-and public settings. Private/admin protection lists and the information item always
-display the configured stone block, even when a theme specifies a head. Curated heads
-remain available for profiles in the public directory.
+In 1.6.2 the main menu opens area controls (`protection-area`), management
+and the listing editor (`public-settings`). The editor opens a visitor preview
+(`main-public`) and a separate staff panel (`public-moderation`). The directory
+uses the same visitor card. Personal and admin lists keep the configured stone
+block. Public cards can use curated heads. When adapting a custom layout, check
+the four-row card and six-row editor against the versioned menus.yml.
 
 Resource packs are optional and supplied by the server administrator. LP ships and
 sends none. See [external pack setup](https://github.com/Alexisleder/LederProtections-Docs/wiki/External-Resource-Packs). Heads are disabled by
@@ -48,7 +49,7 @@ are preserved. `schema-version: 1` is required. Missing menus/fields inherit the
 layout; existing `config.yml`, language customizations, category IDs and public
 profiles remain in use. Make a backup before editing an existing theme.
 
-All 22 menu definitions are covered: protection/main management, player/admin
+All 24 menu definitions are covered: protection/main management, player/admin
 lists, public directory/settings/icon picker, members/blocked players, role/action
 rules, environment, co-owner settings, legacy WG flags, shop and confirmations.
 

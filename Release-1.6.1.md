@@ -1,6 +1,6 @@
 # LederProtections 1.6.1 — Custom stones and safer configuration reloads
 
-**Stable release 1.6.1** | [Download 1.6.1 on Modrinth](https://modrinth.com/plugin/lederprotections/version/CUzJcsZe)
+**Release 1.6.1** | [Download 1.6.1 on Modrinth](https://modrinth.com/plugin/lederprotections/version/CUzJcsZe)
 
 ## Fixes
 

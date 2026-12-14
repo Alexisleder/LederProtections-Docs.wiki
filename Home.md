@@ -1,8 +1,6 @@
 # LederProtections Wiki
 
-**1.6.2 preview** | [Member invitations, menus and shop limits](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.2) | [Configuration files / Configuraciones](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2)
-
-**Stable release 1.6.1** | [Download 1.6.1 on Modrinth](https://modrinth.com/plugin/lederprotections/version/CUzJcsZe) | [Custom stones and safer reloads](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.1) | [Configuration files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.1)
+**Stable release 1.6.2** | [Download 1.6.2 on Modrinth](https://modrinth.com/plugin/lederprotections/version/ZfVzsYP9) | [Member invitations, menus and shop limits](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.2) | [Configuration files / Configuraciones](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2)
 
 LederProtections is a protection-stone plugin for Minecraft 1.21.x and 26.x. It
 uses WorldGuard and WorldEdit for regions and adds GUI management, role-based
@@ -13,7 +11,7 @@ anti-exploit checks.
 
 | Component | Version |
 |---|---|
-| LederProtections | `1.6.1` |
+| LederProtections | `1.6.2` |
 | Public API contract | `1.0` |
 | Public Maven artifact | `com.alexisleder:lederprotections-api:1.0.0` |
 
@@ -24,7 +22,7 @@ recommended when a stable build exists. Folia is not currently supported.
 
 ## Highlights
 
-Version 1.6.1 preserves custom stone catalogs and validates reloads before applying changes.
+Version 1.6.2 adds member invitations, a player selector, redesigned protection menus and configurable shop limits.
 
 Bedrock players can use native forms through Geyser or Floodgate. Java players keep inventory menus. Visitors can only inspect published, visible profiles by default. Administrators can check access with `/lep debug access <player> [id]`.
 
@@ -106,4 +104,4 @@ plugin must call the public API before performing its protected action.
 Include `/lep version`, `/lep info`, `/lep check`, server software, dependency
 versions and relevant console errors when reporting a problem.
 
-[1.6.1 release notes](Release-1.6.1)
+[1.6.2 release notes](Release-1.6.2)

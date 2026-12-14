@@ -1,6 +1,6 @@
-# GUI themes — 1.6.2 preview
+# GUI themes — 1.6.2
 
-Documentation for 1.6.2 preview.
+Documentation for 1.6.2.
 Validate custom themes on your server before applying them to production.
 
 ## Configuration

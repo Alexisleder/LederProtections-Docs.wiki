@@ -21,9 +21,9 @@ LederProtections creates its files under `plugins/LederProtections/`.
 | `protections.yml` | Managed protection data; do not edit while the server is running. |
 | `public-protections.yml` | Public profiles, favorites and visit metadata. |
 
-In 1.6.1 the updater preserves an existing `stones.yml` as edited. Startup uses previous snapshots to identify newly introduced configuration and language keys. Back up the plugin folder before updating.
+Startup adds missing settings to existing stone types without restoring deleted types. Back up the plugin folder before updating.
 
-`/lep reload` checks settings, languages, stones and both menu formats before applying them. If validation fails, correct the file named in the message and retry. See [the single-stone example](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.6.1/examples/stones-single.yml).
+`/lep reload` checks settings, languages, stones and both menu formats before applying them. If validation fails, correct the file named in the message and retry. See [the single-stone example](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.6.2/examples/stones-single.yml).
 
 ## Reloading
 

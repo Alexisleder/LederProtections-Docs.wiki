@@ -1,9 +1,11 @@
-# GUI themes — 1.5.0
+# GUI themes — 1.6.2 preview
 
-Documentation for 1.5.0.
+Documentation for 1.6.2 preview.
 Validate custom themes on your server before applying them to production.
 
 ## Configuration
+
+The `add-player` button in `members-management` and `blocked-management` opens `player-picker`, then `player-picker-confirm`. Slot 49 is the default. If a custom panel is full, free a slot and configure `buttons.add-player.slots` explicitly.
 
 ### Rule layout and optional head styling
 
@@ -49,7 +51,7 @@ are preserved. `schema-version: 1` is required. Missing menus/fields inherit the
 layout; existing `config.yml`, language customizations, category IDs and public
 profiles remain in use. Make a backup before editing an existing theme.
 
-All 24 menu definitions are covered: protection/main management, player/admin
+All 26 menu definitions are covered: protection/main management, player/admin
 lists, public directory/settings/icon picker, members/blocked players, role/action
 rules, environment, co-owner settings, legacy WG flags, shop and confirmations.
 

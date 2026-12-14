@@ -1,6 +1,14 @@
-# LederProtections 1.6.2 | Menus, shop and protection limits
+# LederProtections 1.6.2 | Member Invitations, Menus & Shop Limits
 
 [Configuration files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2) | [Single-stone example](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2/examples/stones-single.yml) | [Modrinth versions](https://modrinth.com/plugin/lederprotections/versions)
+
+## Member invitations and blocking
+
+- Use Invite member or Block player in the corresponding management panel. Select an online player or search by exact name, then confirm. Blocking removes existing roles.
+- `/lep member add [id] <player>` now sends an invitation instead of granting access immediately. Both players must remain online. Invitations expire after two minutes and are cleared on disconnect or restart.
+- Java players can accept or decline in chat. Bedrock players can use a native prompt when available or the commands shown in chat. Only the intended recipient can use a request, once.
+- Membership limits, permissions, ownership and block status are checked again before access is granted. Unblock a player before adding them as a member or co-owner.
+- Duplicate invitations are blocked. Senders must wait three seconds between requests. Each player can have up to ten outgoing and five incoming invitations at once.
 
 ## Protection menus
 
@@ -33,11 +41,11 @@
 
 ## Before updating
 
-Back up your plugin folder. Review the new shop default if your players buy stones for other players. Test checkout with a non-admin account on both Java and Bedrock.
-
-Stop the server, replace the old JAR and start it again. Keep your existing YAML files. Check the startup log before using `/lep reload` for further edits.
+Back up your plugin folder, stop the server, replace the JAR and restart. Keep your existing YAML files. Review the new shop default if your players buy stones for other players. Test checkout with a non-admin account on both Java and Bedrock.
 
 ## Resumen en español
+
+Invita a jugadores desde Miembros o con `/lep member add [id] <jugador>`. El acceso requiere aceptar la solicitud en dos minutos. Ambos deben permanecer conectados. En Java se responde desde el chat y en Bedrock hay un formulario cuando está disponible. Bloquear a un jugador elimina sus roles en esa protección.
 
 La tienda bloquea por defecto las compras cuando el jugador alcanza su límite global o por tipo. Si quieres permitir compras para regalar piedras, usa `shop.prevent-purchase-at-limit: false`. El límite de colocación sigue activo. Las piedras del inventario no cuentan. Una mejora conserva el total de protecciones y comprueba el límite del tipo de destino.
 

@@ -1,5 +1,15 @@
 # Commands
 
+## Member invitations and blocking (1.6.2 preview)
+
+- Use Invite member or Block player in the corresponding management panel. Select an online player or search by exact name, then confirm. Blocking removes existing roles.
+- `/lep member add [id] <player>` now sends an invitation instead of granting access immediately. Both players must remain online. Invitations expire after two minutes and are cleared on disconnect or restart.
+- Java players can accept or decline in chat. Bedrock players can use a native prompt when available or the commands shown in chat. Only the intended recipient can use a request, once.
+- Membership limits, permissions, ownership and block status are checked again before access is granted. Unblock a player before adding them as a member or co-owner.
+- Duplicate invitations are blocked. Senders must wait three seconds between requests. Each player can have up to ten outgoing and five incoming invitations at once.
+
+Use the buttons in chat or `/lep member accept <token>` and `/lep member decline <token>`. Use the token from your own invitation. In 1.6.1, adding a member still grants access immediately.
+
 Administrators can run `/lep debug access <player> [id]` with `lederprotections.admin`. · [Bedrock menus and protection access](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.0)
 
 The root command aliases are `/lederprotections`, `/lep`, `/protection`,

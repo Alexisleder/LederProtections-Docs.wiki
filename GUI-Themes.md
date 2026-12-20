@@ -1,10 +1,10 @@
-# GUI themes — 1.6.2
+# GUI themes — 1.6.3
 
-## Directory controls in 1.6.3 (preview)
+## Directory controls in 1.6.3
 
 A search with no matches offers **Clear filters**, keeping the current sort order. Disabled filters are cleared when the directory opens. Set `public-protections.directory.favorites-enabled` in `config.yml` to hide or show favorite actions. Bedrock forms offer a profile or favorite action when favorites are enabled. Closing a menu cancels its refresh while an accepted write finishes.
 
-Documentation for 1.6.2.
+Documentation for 1.6.3.
 Validate custom themes on your server before applying them to production.
 
 ## Configuration
@@ -28,7 +28,7 @@ With `clean-background: false` (default), `gui-style.border-material` sets the
 outer glass color (cyan) and `fill-material` sets the interior (gray). Both accept
 stained glass pane materials. An explicit menu background overrides these global glass defaults.
 
-In 1.6.2 the main menu opens area controls (`protection-area`), management
+In 1.6.3 the main menu opens area controls (`protection-area`), management
 and the listing editor (`public-settings`). The editor opens a visitor preview
 (`main-public`) and a separate staff panel (`public-moderation`). The directory
 uses the same visitor card. Personal and admin lists keep the configured stone

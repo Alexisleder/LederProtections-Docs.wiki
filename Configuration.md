@@ -1,12 +1,12 @@
 # Configuration
 
-## 1.6.3 preview
+## Directory storage in 1.6.3
 
 Keep existing settings when upgrading. Use [versioned examples](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.3) for reference. The visit save interval groups statistics. Favorites are saved independently. See [backup instructions](Audit-Logs-and-Backups).
 
-## Updating to 1.6.2
+## Updating to 1.6.3
 
-[Download the versioned files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2) or [review the changes](Release-1.6.2). Back up the plugin folder, stop the server, replace the JAR and restart. Keep your existing files.
+[Download the versioned files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.3) or [review the changes](Release-1.6.3). Stop the server and back up the entire plugin folder and WorldGuard data. Replace the JAR, keep your settings and restart. Include `public-protections.pending/` alongside `public-protections.yml` in future backups.
 
 Startup fills missing settings in `config.yml`, both menu files and the bundled English and Spanish language files. It adds four fields to existing stone types without restoring deleted IDs. Backups of changed files are in `backups/config-updates/`. Custom menu slots are preserved. Use `/lep reload` to validate later edits.
 
@@ -27,7 +27,7 @@ LederProtections creates its files under `plugins/LederProtections/`.
 
 Startup adds missing settings to existing stone types without restoring deleted types. Back up the plugin folder before updating.
 
-`/lep reload` checks settings, languages, stones and both menu formats before applying them. If validation fails, correct the file named in the message and retry. See [the single-stone example](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.6.2/examples/stones-single.yml).
+`/lep reload` checks settings, languages, stones and both menu formats before applying them. If validation fails, correct the file named in the message and retry. See [the single-stone example](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.6.3/examples/stones-single.yml).
 
 ## Reloading
 

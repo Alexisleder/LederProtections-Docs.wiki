@@ -1,8 +1,6 @@
 ### Getting started
 
-**[Stable 1.6.2](Release-1.6.2)** | [Download 1.6.2 on Modrinth](https://modrinth.com/plugin/lederprotections/version/ZfVzsYP9) | [Files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2)
-
-**1.6.3 preview / Vista previa** | [Release notes](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.3) | [Configuration files / Configuraciones](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.3)
+**[Stable 1.6.3](Release-1.6.3)** | [Download 1.6.3 on Modrinth](https://modrinth.com/plugin/lederprotections/version/GhKSGjF7) | [Files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.3)
 
 - [[Home]]
 - [[Installation]]
@@ -45,6 +43,7 @@
 
 ### Menus and customization
 
+- [Release 1.6.3](Release-1.6.3)
 - [Release 1.6.2](Release-1.6.2)
 - [Release 1.6.1](Release-1.6.1)
 - [Release 1.6.0](Release-1.6.0)

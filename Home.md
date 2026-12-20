@@ -1,8 +1,6 @@
 # LederProtections Wiki
 
-**Stable release 1.6.2** | [Download 1.6.2 on Modrinth](https://modrinth.com/plugin/lederprotections/version/ZfVzsYP9) | [Member invitations, menus and shop limits](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.2) | [Configuration files / Configuraciones](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2)
-
-**1.6.3 preview / Vista previa** | [Release notes](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.3) | [Configuration files / Configuraciones](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.3)
+**Stable release 1.6.3** | [Download 1.6.3 on Modrinth](https://modrinth.com/plugin/lederprotections/version/GhKSGjF7) | [Protection recovery, menus and performance](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.3) | [Configuration files / Configuraciones](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.3)
 
 LederProtections is a protection-stone plugin for Minecraft 1.21.x and 26.x. It
 uses WorldGuard and WorldEdit for regions and adds GUI management, role-based
@@ -13,7 +11,7 @@ anti-exploit checks.
 
 | Component | Version |
 |---|---|
-| LederProtections | `1.6.2` |
+| LederProtections | `1.6.3` |
 | Public API contract | `1.0` |
 | Public Maven artifact | `com.alexisleder:lederprotections-api:1.0.0` |
 
@@ -24,7 +22,7 @@ recommended when a stable build exists. Folia is not currently supported.
 
 ## Highlights
 
-Version 1.6.2 adds member invitations, a player selector, redesigned protection menus and configurable shop limits.
+Version 1.6.3 adds startup recovery, safer protection changes, directory filter controls and background saves for favorites and visits. See [backup instructions](Audit-Logs-and-Backups) before updating.
 
 Bedrock players can use native forms through Geyser or Floodgate. Java players keep inventory menus. Visitors can only inspect published, visible profiles by default. Administrators can check access with `/lep debug access <player> [id]`.
 
@@ -106,4 +104,4 @@ plugin must call the public API before performing its protected action.
 Include `/lep version`, `/lep info`, `/lep check`, server software, dependency
 versions and relevant console errors when reporting a problem.
 
-[1.6.2 release notes](Release-1.6.2)
+[1.6.3 release notes](Release-1.6.3)

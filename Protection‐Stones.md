@@ -4,11 +4,11 @@
 
 In each existing `stones.yml` entry, `enabled: false` retires a type while keeping its definition for existing stones. Use `placement-enabled: false` to stop new placements only. The shop has its own `economy.shop-enabled` setting.
 
-Set `max-members` and `max-co-owners` separately. Each defaults to `-1` for unlimited. Changing material or radius does not migrate existing blocks or regions. [Example with one stone](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2/examples/stones-single.yml)
+Set `max-members` and `max-co-owners` separately. Each defaults to `-1` for unlimited. Changing material or radius does not migrate existing blocks or regions. [Example with one stone](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.3/examples/stones-single.yml)
 
 ## Single-stone setup in 1.6.2
 
-Keep one entry under `stones`, set its `max-protections` to `1` and disable upgrades. The [tested example](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.6.2/examples/stones-single.yml) uses coal ore, a 9 x 9 area and a shop price of 5000. Save it as `stones.yml` after backing up your file.
+Keep one entry under `stones`, set its `max-protections` to `1` and disable upgrades. The [tested example](https://github.com/Alexisleder/LederProtections-Docs/blob/main/resources/v1.6.3/examples/stones-single.yml) uses coal ore, a 9 x 9 area and a shop price of 5000. Save it as `stones.yml` after backing up your file.
 
 Keep `limits.enabled` and `limits.per-type.use-stones-max-protections` enabled. Test with a regular account because administrators bypass limits by default. For a total cap across multiple tiers, use `limits.global.max-protections`.
 

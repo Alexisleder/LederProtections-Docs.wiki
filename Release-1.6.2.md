@@ -1,6 +1,6 @@
 # LederProtections 1.6.2 | Member Invitations, Menus & Shop Limits
 
-**Stable release 1.6.2** | [Download 1.6.2 on Modrinth](https://modrinth.com/plugin/lederprotections/version/ZfVzsYP9)
+**Previous release 1.6.2** | [Download 1.6.2 on Modrinth](https://modrinth.com/plugin/lederprotections/version/ZfVzsYP9)
 
 [Configuration files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2) | [Single-stone example](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2/examples/stones-single.yml) | [Modrinth versions](https://modrinth.com/plugin/lederprotections/versions)
 

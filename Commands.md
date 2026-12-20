@@ -1,6 +1,6 @@
 # Commands
 
-## Startup recovery in 1.6.3 (preview)
+## Startup recovery in 1.6.3
 
 If startup enters maintenance because protection data cannot be read, restore a valid `protections.yml` and run `lep recover` in the **server console**. Players cannot run this command. Wait for confirmation that logins are enabled. If initialization fails, follow the console instructions and restart after repair.
 

@@ -1,6 +1,6 @@
 # LederProtections 1.6.3 — Protection integrity and directory performance
 
-**Preview** | [Configuration files and examples](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.3) | [Stable 1.6.2](Release-1.6.2)
+**Stable release 1.6.3** | [Download 1.6.3 on Modrinth](https://modrinth.com/plugin/lederprotections/version/GhKSGjF7) | [Configuration files and examples](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.3) | [Previous release 1.6.2](Release-1.6.2)
 
 ## Protection and recovery
 

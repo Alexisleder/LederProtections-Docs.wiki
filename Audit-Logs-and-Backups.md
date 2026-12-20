@@ -1,6 +1,6 @@
 # Audit Logs and Backups
 
-## Backups in 1.6.3 (preview)
+## Backups in 1.6.3
 
 Stop the server. Save the entire plugin folder, including hidden files, and the matching WorldGuard data. Keep `public-protections.pending/` alongside `public-protections.yml`. The YAML alone may lack recent changes. Keep the pre-upgrade backup for rollback. Never combine a journal with a snapshot from another server or backup. [Recovery instructions](Commands).
 

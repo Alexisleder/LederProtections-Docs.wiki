@@ -2,6 +2,8 @@
 
 **Stable release 1.6.2** | [Download 1.6.2 on Modrinth](https://modrinth.com/plugin/lederprotections/version/ZfVzsYP9) | [Member invitations, menus and shop limits](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.2) | [Configuration files / Configuraciones](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2)
 
+**1.6.3 preview / Vista previa** | [Release notes](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.3) | [Configuration files / Configuraciones](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.3)
+
 LederProtections is a protection-stone plugin for Minecraft 1.21.x and 26.x. It
 uses WorldGuard and WorldEdit for regions and adds GUI management, role-based
 rules, economy, upgrades, safe teleports, public warps, holograms, diagnostics and

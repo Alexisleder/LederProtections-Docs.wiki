@@ -2,6 +2,8 @@
 
 **Stable release 1.6.2** | [Download 1.6.2 on Modrinth](https://modrinth.com/plugin/lederprotections/version/ZfVzsYP9)
 
+**1.6.3 preview / Vista previa** | [Release notes](https://github.com/Alexisleder/LederProtections-Docs/wiki/Release-1.6.3) | [Configuration files / Configuraciones](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.3)
+
 ## Updating to 1.6.2
 
 [Download the versioned files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2) or [review the changes](Release-1.6.2). Back up the plugin folder, stop the server, replace the JAR and restart. Keep your existing files.

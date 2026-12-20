@@ -1,5 +1,9 @@
 # Configuration
 
+## 1.6.3 preview
+
+Keep existing settings when upgrading. Use [versioned examples](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.3) for reference. The visit save interval groups statistics. Favorites are saved independently. See [backup instructions](Audit-Logs-and-Backups).
+
 ## Updating to 1.6.2
 
 [Download the versioned files](https://github.com/Alexisleder/LederProtections-Docs/tree/main/resources/v1.6.2) or [review the changes](Release-1.6.2). Back up the plugin folder, stop the server, replace the JAR and restart. Keep your existing files.

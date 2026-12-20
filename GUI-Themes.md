@@ -1,5 +1,9 @@
 # GUI themes — 1.6.2
 
+## Directory controls in 1.6.3 (preview)
+
+A search with no matches offers **Clear filters**, keeping the current sort order. Disabled filters are cleared when the directory opens. Set `public-protections.directory.favorites-enabled` in `config.yml` to hide or show favorite actions. Bedrock forms offer a profile or favorite action when favorites are enabled. Closing a menu cancels its refresh while an accepted write finishes.
+
 Documentation for 1.6.2.
 Validate custom themes on your server before applying them to production.
 

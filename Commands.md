@@ -1,5 +1,11 @@
 # Commands
 
+## Startup recovery in 1.6.3 (preview)
+
+If startup enters maintenance because protection data cannot be read, restore a valid `protections.yml` and run `lep recover` in the **server console**. Players cannot run this command. Wait for confirmation that logins are enabled. If initialization fails, follow the console instructions and restart after repair.
+
+For a failed synchronization while the server is already running, fix the data and retry `/lep sync`. See [backup and downgrade instructions](Release-1.6.3).
+
 ## Member invitations and blocking (1.6.2)
 
 - Use Invite member or Block player in the corresponding management panel. Select an online player or search by exact name, then confirm. Blocking removes existing roles.
